@@ -36,7 +36,7 @@ Add one row to `gsc-monthly.csv` per segment:
 |---|---|
 | site total | (none) |
 | brand | `greow\|graow\|oliva werner\|erik werner` |
-| ai-growth | `ai.*(growth\|tillväxt)\|tillväxtkonsult` |
+| ai-growth | `ai.*(growth\|tillväxt)\|tillväxt ?konsult` |
 | ai-gtm | `gtm\|go.to.market\|automation` |
 | fractional | `fractional\|interim` |
 | gaas / advisory / coaching | `growth as a service\|advisory\|coach` |

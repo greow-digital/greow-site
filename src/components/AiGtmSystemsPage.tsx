@@ -39,6 +39,7 @@ export default function AiGtmSystemsPage({ t, lang }: { t: Translations; lang: L
   const c = aiGtmByLang[lang]
   const caseBySlug = (slug: string) => projects[lang].find((p) => p.slug === slug)
   const sands = caseBySlug(c.realWorld.sands.slug)
+  const mentimeter = caseBySlug('mentimeter')
   const moreCases = c.realWorld.moreCases
     .map(caseBySlug)
     .filter((p): p is NonNullable<typeof p> => Boolean(p && p.href))
@@ -331,6 +332,11 @@ export default function AiGtmSystemsPage({ t, lang }: { t: Translations; lang: L
                   ))}
                 </dl>
                 {c.realWorld.mentimeter.outro.map((p) => <p key={p} className="capability-body">{p}</p>)}
+                {mentimeter?.href && (
+                  <p className="capability-body">
+                    <Link href={mentimeter.href} className="capability-link">{c.realWorld.mentimeter.cta}</Link>
+                  </p>
+                )}
                 <p className="ai-disclaimer">{c.realWorld.mentimeter.disclaimer}</p>
               </article>
             </div>

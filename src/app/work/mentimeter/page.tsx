@@ -1,0 +1,53 @@
+import type { Metadata } from 'next'
+import Nav from '@/components/Nav'
+import ScrollReveal from '@/components/ScrollReveal'
+import MentimeterCaseView from '@/components/work/MentimeterCase'
+import { translations } from '@/lib/translations'
+import { caseJsonLd } from '@/lib/work'
+import { mentimeterCase, plainTitle } from '@/lib/mentimeter'
+
+const t = translations.en
+const data = mentimeterCase.en
+const SITE_URL = 'https://greow.digital'
+const EN_URL = `${SITE_URL}/work/mentimeter/`
+const SV_URL = `${SITE_URL}/sv/case/mentimeter/`
+const OG_IMAGE = { url: `${SITE_URL}${data.heroImage.src}`, width: 1200, height: 630, alt: data.heroImage.alt }
+
+export const metadata: Metadata = {
+  title: data.seo.title,
+  description: data.seo.description,
+  alternates: {
+    canonical: EN_URL,
+    languages: { en: EN_URL, sv: SV_URL, 'x-default': EN_URL },
+  },
+  openGraph: {
+    title: data.seo.title,
+    description: data.seo.description,
+    url: EN_URL,
+    type: 'article',
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: data.seo.title,
+    description: data.seo.description,
+    images: [OG_IMAGE],
+  },
+}
+
+export default function MentimeterCaseEn() {
+  const jsonLd = caseJsonLd('en', { ...data, title: plainTitle(data.title) })
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <Nav t={t.nav} lang="en" />
+      <main id="main">
+        <MentimeterCaseView t={t} lang="en" data={data} />
+      </main>
+      <ScrollReveal />
+    </>
+  )
+}

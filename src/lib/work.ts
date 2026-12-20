@@ -200,6 +200,19 @@ export const appearances: Record<Lang, Appearance[]> = {
 export const projects: Record<Lang, ProjectSummary[]> = {
   en: [
     {
+      slug: 'mentimeter',
+      href: '/work/mentimeter/',
+      accent: 'jungle',
+      client: 'Mentimeter',
+      logo: '/assets/logo-mentimeter.svg',
+      title: 'The Growthship, an AI growth platform for Mentimeter',
+      blurb: 'As Interim VP Growth, I led the move from Contentful to a custom CMS that connects weekly content opportunities, AI drafts and editorial review.',
+      tags: ['AI workflows', 'Growth strategy', 'SEO', 'Custom CMS'],
+      // A count of the modules (Signals, Generate, Content Studio), not a result.
+      metric: { value: '3', label: 'modules in use' },
+      year: 'Ongoing',
+    },
+    {
       slug: 'sands-entreprenad',
       href: '/work/sands-entreprenad/',
       accent: 'jungle',
@@ -308,6 +321,19 @@ export const projects: Record<Lang, ProjectSummary[]> = {
     },
   ],
   sv: [
+    {
+      slug: 'mentimeter',
+      href: '/sv/case/mentimeter/',
+      accent: 'jungle',
+      client: 'Mentimeter',
+      logo: '/assets/logo-mentimeter.svg',
+      title: 'The Growthship, Mentimeters AI-plattform för growth',
+      blurb: 'Som Interim VP Growth ledde jag bytet från Contentful till ett eget CMS där teamet kan gå från veckans ämnesförslag till AI-utkast och redaktionell granskning.',
+      tags: ['AI-flöden', 'Tillväxtstrategi', 'SEO', 'Eget CMS'],
+      // A count of the modules (Signals, Generate, Content Studio), not a result.
+      metric: { value: '3', label: 'moduler i bruk' },
+      year: 'Pågående',
+    },
     {
       slug: 'sands-entreprenad',
       href: '/sv/case/sands-entreprenad/',
@@ -425,6 +451,7 @@ export const engagementKind: Record<string, EngagementKind> = {
   'sands-entreprenad': 'project',
   'bnbalyze': 'project',
   'happy-vegan': 'project',
+  'mentimeter': 'consultant',
   'leadfeeder-dealfront': 'consultant',
   'funnel': 'consultant',
   'dnb-eiendom': 'consultant',
@@ -450,6 +477,7 @@ export const engagementKindLabel: Record<Lang, Record<EngagementKind, string>> =
 // registry above can stay in any order; the index sorts by this list.
 export const caseOrder: string[] = [
   'sands-entreprenad',
+  'mentimeter',
   'leadfeeder-dealfront',
   'funnel',
   'bnbalyze',
@@ -5385,7 +5413,10 @@ export function caseUrl(lang: Lang, slug: string): string {
 }
 
 // BreadcrumbList + Article JSON-LD for a case-study page.
-export function caseJsonLd(lang: Lang, data: CaseStudy) {
+export function caseJsonLd(
+  lang: Lang,
+  data: Pick<CaseStudy, 'slug' | 'client' | 'title' | 'intro' | 'seo' | 'heroImage'>,
+) {
   const home = lang === 'en' ? `${SITE_URL}/` : `${SITE_URL}/sv/`
   const workLabel = lang === 'en' ? 'Work' : 'Case'
   const url = caseUrl(lang, data.slug)

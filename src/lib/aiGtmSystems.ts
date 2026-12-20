@@ -330,6 +330,7 @@ const aiGtmEn = {
         'The ambition is to explore how growth organizations can become more connected, proactive and effective by bringing AI, data and execution closer together.',
         'It’s a shift from fragmented processes toward an AI-native operating model.',
       ],
+      cta: 'Read the Mentimeter case study →',
       disclaimer:
         'This section describes professional experience and an evolving operating model, not a completed commercial software product or a Greow client engagement.',
     },
@@ -882,6 +883,7 @@ const aiGtmSv: AiGtmContent = {
         'Ambitionen är att utforska hur growth-organisationer kan bli mer sammankopplade, proaktiva och effektiva genom att föra AI, data och genomförande närmare varandra.',
         'Det är ett skifte från splittrade processer mot en AI-native operativ modell.',
       ],
+      cta: 'Läs Mentimeter-caset →',
       disclaimer:
         'Avsnittet beskriver yrkeserfarenhet och en operativ modell under utveckling, inte en färdig kommersiell mjukvaruprodukt eller ett kunduppdrag för Greow.',
     },

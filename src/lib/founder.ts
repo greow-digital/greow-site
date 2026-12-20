@@ -60,7 +60,7 @@ const en = {
       { name: 'Refapp', slug: 'refapp' },
       { name: 'Leadfeeder', slug: 'leadfeeder-dealfront' },
       { name: 'Funnel', slug: 'funnel' },
-      { name: 'Mentimeter', slug: '' },
+      { name: 'Mentimeter', slug: 'mentimeter' },
     ],
     skillsLabel: 'My experience covers',
     skills: [
@@ -355,7 +355,7 @@ const sv: FounderContent = {
       { name: 'Refapp', slug: 'refapp' },
       { name: 'Leadfeeder', slug: 'leadfeeder-dealfront' },
       { name: 'Funnel', slug: 'funnel' },
-      { name: 'Mentimeter', slug: '' },
+      { name: 'Mentimeter', slug: 'mentimeter' },
     ],
     skillsLabel: 'Min erfarenhet omfattar',
     skills: [

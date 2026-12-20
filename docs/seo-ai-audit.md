@@ -547,3 +547,11 @@ grep -rn "Erik Werner" src                    # name inconsistency
 |---|---|---|
 | A7 contrast | New token `--salmon-ink` `#B84432` for salmon text on light backgrounds (5.4:1 on white, 4.8:1 on tints). Salmon buttons and badges keep their salmon background with dark text (7.4:1, was 2.3:1). Turquoise text on white → jungle. Step numbers on the jungle bands → white. Salmon "who it's for" card and salmon work-index metric cards → dark text. axe colour-contrast: 0 failures on 9 representative pages (was 12 failing colour pairs). | ✅ |
 | I7 404 | Branded, bilingual 404 ("This page churned." / "Den här sidan har churnat.") with a funnel-report visual (visited 1 → found 0 → conversion rate 0 %). Rendered from `src/app/(services)/page-not-found/`, copied to `out/404.html` by `scripts/postbuild-404.mjs` (part of `npm run build`), route removed afterwards. Swedish shown for missing URLs under `/sv/`. `noindex, follow`. | ✅ |
+
+### 2026-12-20: Mentimeter case
+
+| Area | What | Status |
+|---|---|---|
+| Pages | `/work/mentimeter/` and `/sv/case/mentimeter/`, founder-supplied copy, short format without testimonial or result figures. Coded scenes instead of raster images, one share image per language. | ✅ EN + SV |
+| Internal links | From the Work index, the AI GTM Systems page and the founder page. | ✅ |
+| Claims | Badge is `consultant` as the founder's brief asks. The AI growth consultant, AI GTM Systems and founder pages still say that Mentimeter is employment and not a Greow client engagement. | ⚠️ Founder to decide before publishing |

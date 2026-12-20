@@ -5,7 +5,7 @@
 
 import type { Lang } from './work'
 
-export type MentimeterScene = 'system' | 'example' | 'interfaces' | 'review' | 'insights' | 'roadmap'
+export type MentimeterScene = 'map' | 'opportunity' | 'system' | 'example' | 'interfaces' | 'review' | 'insights' | 'roadmap'
 
 export interface MentimeterSection {
   title: string
@@ -68,6 +68,30 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         ],
       },
       {
+        title: 'One brain. *Many places to act.*',
+        body: [
+          'The Growthship sits on top of the tools the company already uses. They stay the systems of record. What it adds is one shared layer of knowledge and analysis.',
+          'Work moves through it in the same order every time. Knowledge about the product, the market and what is already published gives context. Agents watch the sources and raise signals. People decide what to act on. Generate and Content Studio turn the decision into work, and the result is measured and fed back.',
+          'The website is the first place it acts. Email, in-app messages and paid channels are designed to draw on the same brain. The map shows what runs today and what is still a design.',
+        ],
+        scene: {
+          key: 'map',
+          alt: 'System map in six stages: sources, knowledge, signals, decisions, creation and surfaces, with measurement feeding back into knowledge. Search signals, Generate, Content Studio and the website are in use. The shared decision feed, the other signal areas and the other surfaces are designed.',
+        },
+      },
+      {
+        title: 'Five signals. *One opportunity.*',
+        body: [
+          'A single number rarely tells you what to do. The design brings observations from different sources together when they point at the same thing.',
+          'Each opportunity shows its evidence, a hypothesis, the expected impact, how confident the system is and how much work it would take. A person decides what happens next: write a brief, update a page, start an experiment or dismiss it. Dismissed ideas are saved with the reason, so the same suggestion does not keep coming back.',
+          'Signals does a first version of this for content today. The shared feed across all sources is the next layer, and it is not built yet.',
+        ],
+        scene: {
+          key: 'opportunity',
+          alt: 'Example. Five observations from search data, competitor tracking, customer conversations, product facts and published content are combined into one opportunity with impact, confidence and effort. A person chooses to create a brief.',
+        },
+      },
+      {
         title: 'From a weekly signal *to a published post.*',
         body: [
           'Signals flags content opportunities each week. The team picks one and defines the audience and use case. Generate uses that brief to draft the post. In Content Studio, an editor checks the facts, revises the copy and decides what goes live.',
@@ -125,9 +149,9 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         },
       },
       {
-        title: 'One brain. *Many places to act.*',
+        title: 'What is built. *What comes next.*',
         body: [
-          'The website is the first place The Growthship acts. The idea is larger: one shared layer of knowledge and analysis on top of the tools the company already uses, with the website, email, in-app messages and paid channels as places where the work lands.',
+          'The Growthship is being built in phases, and each phase has to earn the next one.',
           'The long-term goal is a closed loop. Every initiative should be traceable back to the signal and the hypothesis behind it, and its result, good or bad, should inform the next decision.',
           'We will judge it on three things: business impact, how quickly work moves from signal to shipped, and how fast the team learns. It is too early to put numbers on that, so this case has none.',
         ],
@@ -187,6 +211,30 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         ],
       },
       {
+        title: 'En hjärna. *Flera ytor att agera på.*',
+        body: [
+          'The Growthship ligger ovanpå de verktyg som företaget redan använder. De fortsätter att vara källan till sina data. Det som tillkommer är ett gemensamt lager av kunskap och analys.',
+          'Arbetet går igenom samma steg varje gång. Kunskap om produkten, marknaden och det som redan är publicerat ger sammanhang. Agenter bevakar källorna och lyfter fram signaler. Människor bestämmer vad som ska göras. Generate och Content Studio gör beslutet till färdigt arbete, och resultatet mäts och förs tillbaka.',
+          'Webbplatsen är det första stället där det händer. E-post, meddelanden i appen och betalda kanaler är tänkta att använda samma hjärna. Kartan visar vad som används i dag och vad som fortfarande är en design.',
+        ],
+        scene: {
+          key: 'map',
+          alt: 'Systemkarta i sex steg: källor, kunskap, signaler, beslut, produktion och ytor, där mätningen förs tillbaka till kunskapen. Söksignaler, Generate, Content Studio och webbplatsen används i dag. Det gemensamma beslutsflödet, övriga signalområden och övriga ytor är designade.',
+        },
+      },
+      {
+        title: 'Fem signaler. *En möjlighet.*',
+        body: [
+          'En enskild siffra säger sällan vad man ska göra. Tanken är att föra ihop iakttagelser från olika källor när de pekar på samma sak.',
+          'Varje möjlighet visar sitt underlag, en hypotes, förväntad effekt, hur säkert systemet är och hur mycket arbete som krävs. En människa bestämmer vad som händer sedan: skriva ett underlag, uppdatera en sida, starta ett experiment eller avfärda förslaget. Avfärdade förslag sparas med orsaken, så att samma förslag inte kommer tillbaka gång på gång.',
+          'Signals gör en första version av det här för innehåll i dag. Det gemensamma flödet över alla källor är nästa lager, och det är inte byggt än.',
+        ],
+        scene: {
+          key: 'opportunity',
+          alt: 'Exempel. Fem iakttagelser från sökdata, konkurrentbevakning, kundsamtal, produktfakta och publicerat innehåll förs ihop till en möjlighet med effekt, säkerhet och arbetsinsats. En människa väljer att skapa ett underlag.',
+        },
+      },
+      {
         title: 'Från veckans förslag *till publicerad artikel.*',
         body: [
           'Varje vecka lyfter Signals fram nya ämnesförslag. Teamet väljer ett ämne och beskriver vem läsaren är och vad hen behöver hjälp med. Generate skriver ett utkast utifrån det underlaget. I Content Studio granskar en redaktör fakta, bearbetar texten och avgör vad som publiceras.',
@@ -244,9 +292,9 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         },
       },
       {
-        title: 'En hjärna. *Flera ytor att agera på.*',
+        title: 'Vad som är byggt. *Vad som kommer sedan.*',
         body: [
-          'Webbplatsen är det första stället där The Growthship agerar. Tanken är större: ett gemensamt lager av kunskap och analys ovanpå de verktyg som företaget redan använder, där webbplatsen, e-post, meddelanden i appen och betalda kanaler är ytor där arbetet landar.',
+          'The Growthship byggs i faser, och varje fas ska visa sitt värde innan nästa börjar.',
           'Målet på sikt är en sluten loop. Varje initiativ ska gå att spåra tillbaka till signalen och hypotesen bakom det, och resultatet ska påverka nästa beslut, oavsett om det blev bra eller dåligt.',
           'Vi kommer att bedöma det på tre saker: affärsnytta, hur snabbt arbete går från signal till publicerat och hur fort teamet lär sig. Det är för tidigt att sätta siffror på det, så det här caset innehåller inga.',
         ],

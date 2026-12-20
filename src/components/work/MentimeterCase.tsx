@@ -4,11 +4,13 @@ import type { Translations } from '@/lib/translations'
 import { workBase, engagementKind, engagementKindLabel, type Lang } from '@/lib/work'
 import type { MentimeterCase, MentimeterScene } from '@/lib/mentimeter'
 import Footer from '@/components/Footer'
-import { GrowthshipHero, SystemScene, ExampleScene, InterfacesScene, ReviewScene, InsightsScene, RoadmapScene } from './MentimeterScenes'
+import { GrowthshipHero, SystemScene, ExampleScene, InterfacesScene, ReviewScene, InsightsScene, RoadmapScene, MapScene, OpportunityScene } from './MentimeterScenes'
 
 const scenes: Record<MentimeterScene, typeof SystemScene> = {
   system: SystemScene,
   example: ExampleScene,
+  map: MapScene,
+  opportunity: OpportunityScene,
   interfaces: InterfacesScene,
   review: ReviewScene,
   roadmap: RoadmapScene,
@@ -61,7 +63,7 @@ export default function MentimeterCaseView({ t, lang, data }: { t: Translations;
             <div className="container">
               <div className="case-overview">
                 <p className="mt-index reveal" aria-hidden="true">
-                  <b>{`0${i + 1}`}</b>/ {`0${data.sections.length}`}
+                  <b>{String(i + 1).padStart(2, '0')}</b>/ {String(data.sections.length).padStart(2, '0')}
                 </p>
                 <h2 className="reveal">{accent(s.title)}</h2>
                 <div className="case-overview-body reveal">

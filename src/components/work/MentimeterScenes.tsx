@@ -2,7 +2,8 @@
 // illustrations (Illustrations.tsx): no raster assets, CSS-only motion that
 // rests in a complete state under prefers-reduced-motion. Styles: styles/mentimeter.css.
 //
-// One example runs through the scenes: a topic is picked in Signals, the
+// The map and the opportunity card show the whole system. After them, one
+// example runs through the scenes: a topic is picked in Signals, the
 // team writes the brief, Generate drafts, an editor finishes the article on
 // paper. The dark cards are the system; the light sheet is the article.
 //
@@ -61,6 +62,36 @@ const copy = {
       { name: 'Content change', parts: ['Copy', 'Metadata', 'Images', 'Approved components'], gates: ['Automated checks', 'Editor approves', 'Auto-merge and deploy', 'Live'] },
       { name: 'Code change', parts: ['New components', 'Logic', 'Infrastructure'], gates: ['Automated checks', 'Engineering review', 'Deploy', 'Live'] },
     ],
+    designed: 'Designed',
+    map: {
+      brain: 'One brain',
+      loop: 'Measurement and learning feed back into knowledge',
+      opp: 'Opportunity',
+      meters: ['Impact', 'Confidence', 'Effort'],
+      stages: [
+        { name: 'Sources', sub: 'Tools already in use. They stay the systems of record.', items: ['Search data', 'Web analytics', 'Ads', 'AI search visibility', 'Product and business data', 'Customer conversations'] },
+        { name: 'Knowledge', sub: 'What every agent and draft starts from.', items: ['Product facts', 'Positioning and audiences', 'Brand and tone', 'Published content'] },
+        { name: 'Signals', sub: 'Agents watch the sources and raise what changed.', items: ['Search', 'Paid growth', 'Competitors and AI search', 'Customer insights', 'Content and messaging', 'Product-to-web gaps'] },
+        { name: 'Decisions', sub: 'People review the evidence and choose.', items: [] },
+        { name: 'Creation', sub: 'Decisions become drafts, pages and assets.', items: ['Generate', 'Content Studio', 'Checks and approval'] },
+        { name: 'Surfaces', sub: 'Where the work reaches people.', items: ['Website', 'Email', 'In-app', 'Paid channels'] },
+      ],
+    },
+    opp: {
+      signals: [
+        ['Search data', 'Demand for the topic is rising'],
+        ['Competitor tracking', 'Competitors are gaining ground on it'],
+        ['Customer conversations', 'Customers keep asking for it'],
+        ['Product facts', 'The product already does it'],
+        ['Published content', 'The website barely mentions it'],
+      ],
+      title: 'Show what the product already does',
+      hyp: 'A page for this use case would meet demand that already exists.',
+      levels: ['High', 'High', 'Low'],
+      evidence: '5 signals, every source linked',
+      actions: ['Create brief', 'Update page', 'Start experiment', 'Dismiss'],
+      who: 'Growth lead',
+    },
     status: { done: 'Done', live: 'In use', building: 'Being built', planned: 'Planned', vision: 'Vision' },
     phases: [
       ['Website foundation', 'New site and our own CMS', 'done'],
@@ -119,6 +150,36 @@ const copy = {
       { name: 'Innehållsändring', parts: ['Text', 'Metadata', 'Bilder', 'Godkända komponenter'], gates: ['Automatiska kontroller', 'Redaktör godkänner', 'Automatisk merge och publicering', 'Live'] },
       { name: 'Kodändring', parts: ['Nya komponenter', 'Logik', 'Infrastruktur'], gates: ['Automatiska kontroller', 'Granskning av utvecklare', 'Deploy', 'Live'] },
     ],
+    designed: 'Designat',
+    map: {
+      brain: 'En hjärna',
+      loop: 'Mätning och lärdomar förs tillbaka till kunskapen',
+      opp: 'Möjlighet',
+      meters: ['Effekt', 'Säkerhet', 'Insats'],
+      stages: [
+        { name: 'Källor', sub: 'Verktyg som redan används. De behåller sina data.', items: ['Sökdata', 'Webbanalys', 'Annonser', 'Synlighet i AI-sök', 'Produkt- och affärsdata', 'Kundsamtal'] },
+        { name: 'Kunskap', sub: 'Det som varje agent och utkast utgår från.', items: ['Produktfakta', 'Positionering och målgrupper', 'Varumärke och ton', 'Publicerat innehåll'] },
+        { name: 'Signaler', sub: 'Agenter bevakar källorna och lyfter det som ändrats.', items: ['Sök', 'Betald tillväxt', 'Konkurrenter och AI-sök', 'Kundinsikter', 'Innehåll och budskap', 'Glapp mellan produkt och webb'] },
+        { name: 'Beslut', sub: 'Människor granskar underlaget och väljer.', items: [] },
+        { name: 'Produktion', sub: 'Beslut blir utkast, sidor och material.', items: ['Generate', 'Content Studio', 'Kontroller och godkännande'] },
+        { name: 'Ytor', sub: 'Där arbetet når människor.', items: ['Webbplats', 'E-post', 'I appen', 'Betalda kanaler'] },
+      ],
+    },
+    opp: {
+      signals: [
+        ['Sökdata', 'Efterfrågan på ämnet ökar'],
+        ['Konkurrentbevakning', 'Konkurrenterna tar mark där'],
+        ['Kundsamtal', 'Kunder frågar ofta efter det'],
+        ['Produktfakta', 'Produkten kan redan det här'],
+        ['Publicerat innehåll', 'Webbplatsen nämner det knappt'],
+      ],
+      title: 'Visa det produkten redan kan',
+      hyp: 'En sida för det här användningsfallet möter en efterfrågan som redan finns.',
+      levels: ['Hög', 'Hög', 'Låg'],
+      evidence: '5 signaler, alla källor länkade',
+      actions: ['Skapa underlag', 'Uppdatera sida', 'Starta experiment', 'Avfärda'],
+      who: 'Growth-ansvarig',
+    },
     status: { done: 'Klart', live: 'I bruk', building: 'Byggs nu', planned: 'Planerat', vision: 'Vision' },
     phases: [
       ['Ny webbgrund', 'Ny sajt och eget CMS', 'done'],
@@ -565,6 +626,96 @@ export function RoadmapScene({ lang }: { lang: Lang }) {
           </li>
         ))}
       </ol>
+    </div>
+  )
+}
+
+// ── MAP: the whole system on one rail. Three stages share one brain ──────────
+// Per stage: its status chip, and which of its items are in use ('l'),
+// designed ('d') or simply there ('n').
+const mapMarks: { chip: 'none' | 'building' | 'live' | 'designed'; items: string }[] = [
+  { chip: 'none', items: 'nnnnnn' },
+  { chip: 'building', items: 'nnnn' },
+  { chip: 'none', items: 'lddddd' },
+  { chip: 'designed', items: '' },
+  { chip: 'live', items: 'lll' },
+  { chip: 'none', items: 'lddd' },
+]
+
+export function MapScene({ lang }: { lang: Lang }) {
+  const c = copy[lang]
+  const chips = { none: '', building: c.building, live: c.inUse, designed: c.designed }
+  return (
+    <div className="mt-scene mt-map t-dark" aria-hidden="true">
+      <div className="mt-map-in">
+        <div className="mt-map-grid">
+          <span className="mt-map-brain"><b><Spark />{c.map.brain}</b></span>
+          <span className="mt-rail"><i /></span>
+          {c.map.stages.map((st, i) => (
+            <div key={st.name} className={`mt-stage mt-stage-${i + 1} is-${mapMarks[i].chip}`}>
+              <span className="mt-step-n">{`0${i + 1}`}</span>
+              <span className="mt-step-head">
+                <b>{st.name}</b>
+                {chips[mapMarks[i].chip] && <span className="mt-role">{chips[mapMarks[i].chip]}</span>}
+              </span>
+              <small>{st.sub}</small>
+              {i === 3 ? (
+                <div className="mt-feed">
+                  <span style={v({ '--w': '70%' })}><i /></span>
+                  <span className="is-picked"><b>{c.map.opp}</b><em className="hv-tick"><Icon d={icons.check} /></em></span>
+                  <span style={v({ '--w': '52%' })}><i /></span>
+                  <span className="mt-tags">{c.map.meters.map((m) => <span key={m}>{m}</span>)}</span>
+                </div>
+              ) : (
+                <ul className="mt-map-items">
+                  {st.items.map((item, k) => <li key={item} className={`is-${mapMarks[i].items[k]}`}>{item}</li>)}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+        <p className="mt-map-loop"><span>{c.map.loop}</span></p>
+        <p className="mt-key"><span>{c.inUse}</span><span className="is-planned">{c.designed}</span></p>
+      </div>
+    </div>
+  )
+}
+
+// ── OPPORTUNITY: five observations, one card, one person's choice ────────────
+export function OpportunityScene({ lang }: { lang: Lang }) {
+  const c = copy[lang]
+  const fills = [86, 78, 28]
+  return (
+    <div className="mt-scene mt-opp" aria-hidden="true">
+      <span className="mt-flag">{c.example}</span>
+      <div className="mt-opp-in">
+        <ul className="mt-opp-signals">
+          {c.opp.signals.map(([source, text]) => (
+            <li key={source}><span className="mt-mono">{source}</span><b>{text}</b></li>
+          ))}
+        </ul>
+        <svg className="mt-opp-wires" viewBox="0 0 120 500" fill="none" preserveAspectRatio="none">
+          {[50, 150, 250, 350, 450].map((y, i) => (
+            <Wire key={y} d={`M0 ${y} C 70 ${y}, 50 250, 120 250`} n={i} warm={i === 2} />
+          ))}
+        </svg>
+        <div className="mt-opp-card t-dark">
+          <span className="mt-opp-head"><span className="mt-mono">{c.map.opp}</span><span className="mt-role">{c.designed}</span></span>
+          <p className="mt-title">{c.opp.title}</p>
+          <p className="mt-opp-hyp">{c.opp.hyp}</p>
+          <dl className="mt-meters">
+            {c.map.meters.map((m, i) => (
+              <div key={m}><dt>{m}</dt><dd><i style={v({ '--w': `${fills[i]}%` })} /></dd><dd>{c.opp.levels[i]}</dd></div>
+            ))}
+          </dl>
+          <span className="mt-opp-foot"><span className="mt-ok"><Icon d={icons.check} />{c.opp.evidence}</span><span className="mt-mono">{c.opp.actions[3]}</span></span>
+          <span className="mt-opp-actions">
+            <span>{c.opp.actions[1]}</span>
+            <span>{c.opp.actions[2]}</span>
+            <span className="is-picked">{c.opp.actions[0]}<Cursor label={c.opp.who} /></span>
+          </span>
+        </div>
+      </div>
     </div>
   )
 }

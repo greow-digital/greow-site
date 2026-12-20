@@ -2,7 +2,7 @@
 // illustrations (Illustrations.tsx): no raster assets, CSS-only motion that
 // rests in a complete state under prefers-reduced-motion. Styles: styles/mentimeter.css.
 //
-// One example runs through all four scenes: a topic is picked in Signals, the
+// One example runs through the scenes: a topic is picked in Signals, the
 // team writes the brief, Generate drafts, an editor finishes the article on
 // paper. The dark cards are the system; the light sheet is the article.
 //
@@ -48,6 +48,29 @@ const copy = {
     planned: 'Planned',
     next: 'Next step',
     nextBody: 'Use the result to pick the next topic',
+    wayEdit: 'Open, edit and preview.',
+    wayBrief: 'Give a brief, get a draft.',
+    wayAsk: 'Ask an agent to make the change.',
+    ask: 'Find every article that mentions our old pricing and prepare updates.',
+    askReply: 'Updates ready for review',
+    layer: 'One content layer',
+    layerParts: ['Content model', 'Components', 'Assets', 'Checks'],
+    editorOk: 'Editor approves',
+    building: 'Being built',
+    lanes: [
+      { name: 'Content change', parts: ['Copy', 'Metadata', 'Images', 'Approved components'], gates: ['Automated checks', 'Editor approves', 'Auto-merge and deploy', 'Live'] },
+      { name: 'Code change', parts: ['New components', 'Logic', 'Infrastructure'], gates: ['Automated checks', 'Engineering review', 'Deploy', 'Live'] },
+    ],
+    status: { done: 'Done', live: 'In use', building: 'Being built', planned: 'Planned', vision: 'Vision' },
+    phases: [
+      ['Website foundation', 'New site and our own CMS', 'done'],
+      ['Content Studio and Generate', 'Editing and AI drafts, starting with the blog', 'live'],
+      ['Signals', 'Content opportunities every week', 'live'],
+      ['Publishing without developers', 'Automated checks, merge and deploy for content', 'building'],
+      ['Insights', 'Results tied to the next decision', 'planned'],
+      ['Lifecycle', 'Email and in-app messages from the same brief', 'vision'],
+      ['Closed loop', 'From signal to result and back', 'vision'],
+    ],
   },
   sv: {
     cadence: 'Varje vecka',
@@ -83,6 +106,29 @@ const copy = {
     planned: 'Planerat',
     next: 'Nästa steg',
     nextBody: 'Låt utfallet styra nästa ämne',
+    wayEdit: 'Öppna, redigera och förhandsgranska.',
+    wayBrief: 'Ge ett underlag, få ett utkast.',
+    wayAsk: 'Be en agent göra ändringen.',
+    ask: 'Hitta alla artiklar som nämner våra gamla priser och förbered uppdateringar.',
+    askReply: 'Uppdateringar klara för granskning',
+    layer: 'Ett innehållslager',
+    layerParts: ['Innehållsmodell', 'Komponenter', 'Bilder', 'Kontroller'],
+    editorOk: 'Redaktör godkänner',
+    building: 'Byggs nu',
+    lanes: [
+      { name: 'Innehållsändring', parts: ['Text', 'Metadata', 'Bilder', 'Godkända komponenter'], gates: ['Automatiska kontroller', 'Redaktör godkänner', 'Automatisk merge och publicering', 'Live'] },
+      { name: 'Kodändring', parts: ['Nya komponenter', 'Logik', 'Infrastruktur'], gates: ['Automatiska kontroller', 'Granskning av utvecklare', 'Deploy', 'Live'] },
+    ],
+    status: { done: 'Klart', live: 'I bruk', building: 'Byggs nu', planned: 'Planerat', vision: 'Vision' },
+    phases: [
+      ['Ny webbgrund', 'Ny sajt och eget CMS', 'done'],
+      ['Content Studio och Generate', 'Redigering och AI-utkast, först för bloggen', 'live'],
+      ['Signals', 'Ämnesförslag varje vecka', 'live'],
+      ['Publicering utan utvecklare', 'Automatiska kontroller, merge och publicering av innehåll', 'building'],
+      ['Insights', 'Utfallet kopplas till nästa beslut', 'planned'],
+      ['Lifecycle', 'E-post och meddelanden i appen från samma underlag', 'vision'],
+      ['Sluten loop', 'Från signal till resultat och tillbaka', 'vision'],
+    ],
   },
 } satisfies Record<Lang, unknown>
 
@@ -98,6 +144,7 @@ const icons = {
   bars: 'M5 20v-7m7 7V4m7 16v-10',
   search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13Zm5-1.5L20 20',
   check: 'M5 12.5 10 17.5 19 7',
+  code: 'm8 7-5 5 5 5m8-10 5 5-5 5m-3-13-4 16',
 }
 
 const Icon = ({ d }: { d: string }) => (
@@ -406,6 +453,118 @@ export function InsightsScene({ lang }: { lang: Lang }) {
       <p className="mt-next"><span>{c.next}</span>{c.nextBody}</p>
     </div>
       <p className="mt-key"><span>{c.inUse}</span><span className="is-planned">{c.planned}</span></p>
+    </div>
+  )
+}
+
+// ── INTERFACES: three ways into the same content, one way out ────────────────
+export function InterfacesScene({ lang }: { lang: Lang }) {
+  const c = copy[lang]
+  const ways = [
+    {
+      name: 'Content Studio', role: c.editor, sub: c.wayEdit,
+      body: (
+        <div className="mt-sheet t-light">
+          <p className="mt-title">{c.lecturerTitle}</p>
+          <Lines widths={[100, 88]} />
+          <span className="mt-edit"><s /><u /><i /><Cursor label={c.editor} /></span>
+          <Lines widths={[64]} />
+        </div>
+      ),
+    },
+    {
+      name: 'Generate', role: c.ai, sub: c.wayBrief,
+      body: (
+        <div className="mt-card">
+          <Brief c={c} />
+          <span className="mt-gen-row">
+            <Core />
+            <span className="mt-ghost"><Lines widths={[100, 84, 62]} /></span>
+          </span>
+        </div>
+      ),
+    },
+    {
+      name: 'Claude Cowork', role: 'MCP', sub: c.wayAsk,
+      body: (
+        <div className="mt-card">
+          <span className="mt-mono">{c.example}</span>
+          <p className="mt-bubble">{c.ask}</p>
+          <span className="mt-reply"><Spark /><span className="mt-ok"><Icon d={icons.check} />{c.askReply}</span></span>
+        </div>
+      ),
+    },
+  ]
+  return (
+    <div className="mt-scene mt-ways t-dark" aria-hidden="true">
+      <div className="mt-ways-in">
+        <div className="mt-ways-grid">
+          {ways.map((w) => (
+            <div key={w.name} className="mt-way">
+              <span className="mt-step-head"><b>{w.name}</b><span className="mt-role">{w.role}</span></span>
+              <small>{w.sub}</small>
+              {w.body}
+            </div>
+          ))}
+        </div>
+        <svg className="mt-join" viewBox="0 0 1000 70" fill="none" preserveAspectRatio="none">
+          <Wire d="M166 0 C 166 46, 500 24, 500 70" warm />
+          <Wire d="M500 0 V 70" n={2} />
+          <Wire d="M834 0 C 834 46, 500 24, 500 70" n={4} />
+        </svg>
+        <div className="mt-layer">
+          <b>{c.layer}</b>
+          <span className="mt-tags">{c.layerParts.map((part) => <span key={part}>{part}</span>)}</span>
+          <span className="mt-ok"><Icon d={icons.check} />{c.editorOk}</span>
+          <span className="mt-publish">{c.publish}</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// ── REVIEW: the kind of change decides which gates it passes ─────────────────
+export function ReviewScene({ lang }: { lang: Lang }) {
+  const c = copy[lang]
+  // per lane: which gate is a person, which one is not live yet
+  const marks = [['', 'is-human', 'is-planned', 'is-live'], ['', 'is-human', '', 'is-live']]
+  return (
+    <div className="mt-scene mt-review" aria-hidden="true"><div className="mt-review-in">
+      {c.lanes.map((lane, i) => (
+        <div key={lane.name} className={`mt-lane ${i ? 't-dark' : 't-light'}`}>
+          <div className="mt-lane-head">
+            <span className="mt-icon"><Icon d={i ? icons.code : icons.edit} /></span>
+            <b>{lane.name}</b>
+            <span className="mt-tags">{lane.parts.map((part) => <span key={part}>{part}</span>)}</span>
+          </div>
+          <ol className="mt-gates">
+            {lane.gates.map((gate, g) => (
+              <li key={gate} className={marks[i][g]}>
+                {gate}
+                {marks[i][g] === 'is-planned' && <span className="mt-flag">{c.building}</span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div></div>
+  )
+}
+
+// ── ROADMAP: what is done, what runs, what is being built, what is still ahead
+export function RoadmapScene({ lang }: { lang: Lang }) {
+  const c = copy[lang]
+  return (
+    <div className="mt-scene mt-road t-dark" aria-hidden="true">
+      <ol className="mt-phases">
+        {c.phases.map(([name, sub, state], i) => (
+          <li key={name} className={`is-${state}`}>
+            <span className="mt-step-n">{`0${i + 1}`}</span>
+            <span className="mt-phase"><b>{name}</b><small>{sub}</small></span>
+            <span className="mt-role">{c.status[state as keyof typeof c.status]}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

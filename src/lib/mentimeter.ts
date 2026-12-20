@@ -1,15 +1,17 @@
 // ── Mentimeter: The Growthship ───────────────────────────────────────────────
 // A shorter case format than CaseStudy in work.ts: no testimonial and no result
-// figures, because none are claimed. `*phrase*` in a title marks the italic
+// figures, because none are claimed. What is planned is always said to be planned. `*phrase*` in a title marks the italic
 // accent. Scene labels live with the illustrations (MentimeterScenes.tsx).
 
 import type { Lang } from './work'
 
-export type MentimeterScene = 'system' | 'example' | 'insights'
+export type MentimeterScene = 'system' | 'example' | 'interfaces' | 'review' | 'insights' | 'roadmap'
 
 export interface MentimeterSection {
   title: string
   body: string[]
+  // Short titled points shown as a grid under the text.
+  cards?: { title: string; body: string }[]
   scene?: { key: MentimeterScene; alt: string }
 }
 
@@ -45,15 +47,31 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
       {
         title: 'Why build our own CMS?',
         body: [
-          'Publishing was the last step. The harder decisions came earlier. Which topic deserves a new article? Who is it for? What should that reader be able to do afterwards?',
-          'I wanted those decisions to shape the draft. So we started with the blog and built the editorial workflow into the platform.',
+          'In the summer of 2026 we decided to rebuild Mentimeter’s website from the ground up, so that people and AI agents could work on it together. That meant leaving Contentful and building a CMS we own.',
+          'Owning it lets us decide how content is structured, how agents work with it and which checks run before anything is published.',
+          'Publishing was the last step. The harder decisions came earlier. Which topic deserves a new article? Who is it for? What should that reader be able to do afterwards? I wanted those decisions to shape the draft. So we started with the blog and built the editorial workflow into the platform.',
+        ],
+      },
+      {
+        title: 'Where growth work *gets stuck.*',
+        body: [
+          'Most growth teams run into the same six limits. They shaped what we chose to build.',
+          'The Growthship is our answer: one shared base for seeing what is happening, deciding what to do, doing it and learning from it.',
+        ],
+        cards: [
+          { title: 'Scattered knowledge', body: 'Product facts, positioning, customer insight and performance data live in different places, and a lot of it only in people’s heads.' },
+          { title: 'Manual analysis', body: 'Specialists move between tools and exports to work out what changed. An insight only appears when someone goes looking.' },
+          { title: 'Too many handoffs', body: 'A simple page change can pass through marketing, copy, design, development, SEO and analytics. Every handoff adds waiting.' },
+          { title: 'Limited capacity', body: 'How much gets done depends on how many people have time. Good ideas stay untested because testing them costs too much.' },
+          { title: 'Siloed channels', body: 'SEO, paid, lifecycle and product marketing use different tools and goals. What one channel learns rarely reaches the next.' },
+          { title: 'Lost learning', body: 'Each new initiative starts by gathering the context again. Results are written down but seldom shape the next decision.' },
         ],
       },
       {
         title: 'From a weekly signal *to a published post.*',
         body: [
           'Signals flags content opportunities each week. The team picks one and defines the audience and use case. Generate uses that brief to draft the post. In Content Studio, an editor checks the facts, revises the copy and decides what goes live.',
-          'The team can also work with Content Studio from Claude Cowork through an MCP connection.',
+          'A signal can be an article that has lost traffic, a topic more people are searching for, or a page that many see but few click. Instead of someone checking every tool each week, the suggestions arrive ready to decide on.',
         ],
         scene: {
           key: 'system',
@@ -64,10 +82,35 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         title: 'One search query. *Two different articles.*',
         body: [
           'Take anonymous Q&A. A lecturer wants to hear from students who rarely speak up. A CEO wants employees to ask difficult questions at an all-hands meeting. For the lecturer, the article might open with “Which part should I explain again?” For the CEO, “What are we avoiding talking about?”',
+          'The same goes for an HR lead who wants more honest feedback, or a facilitator who wants a workshop to come alive. Generate works from the brief and from shared knowledge about the product and the audience, so each draft starts with the right reader.',
         ],
         scene: {
           key: 'example',
           alt: 'Example article ideas for a lecturer encouraging participation and a CEO inviting difficult questions.',
+        },
+      },
+      {
+        title: 'Three ways in. *One way to publish.*',
+        body: [
+          'The same content can be reached in three ways. An editor opens it in Content Studio. A marketer gives Generate a brief and gets a draft back. Or someone asks an AI agent in Claude Cowork, which works with Content Studio through an MCP connection.',
+          'All three use the same content model, components and checks, and everything is published the same way. People can pick the way of working that fits the task, and we maintain one system instead of three.',
+          'The Claude Cowork connection is the newest of the three and is still being extended. Wider use in the team is the next step.',
+        ],
+        scene: {
+          key: 'interfaces',
+          alt: 'Three ways to work with the same content: editing in Content Studio, briefing Generate, or asking an agent in Claude Cowork. All three lead to one content layer, an editor’s approval and publishing.',
+        },
+      },
+      {
+        title: 'Anyone can start. *The change decides the review.*',
+        body: [
+          'In the old way of working, a marketer writes a brief, a designer draws it, a developer builds it and several people review it. We want more of that collaboration to happen directly in a working version.',
+          'That only works on firm ground. Engineering builds the foundations, the reusable components and the automated checks. Inside those limits a content change needs an editor’s approval, while new components and logic still go through engineering review.',
+          'Today an editor approves every change. We are now building automatic merge and deploy for changes that only touch content.',
+        ],
+        scene: {
+          key: 'review',
+          alt: 'Two paths to the live site. A content change passes automated checks and an editor’s approval; automatic merge and deploy is being built. A code change passes automated checks and engineering review before deploy.',
         },
       },
       {
@@ -79,6 +122,18 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         scene: {
           key: 'insights',
           alt: 'A loop of four modules. Signals, Generate and Content Studio are in use. Insights is planned: article performance would inform the next editorial decision.',
+        },
+      },
+      {
+        title: 'One brain. *Many places to act.*',
+        body: [
+          'The website is the first place The Growthship acts. The idea is larger: one shared layer of knowledge and analysis on top of the tools the company already uses, with the website, email, in-app messages and paid channels as places where the work lands.',
+          'The long-term goal is a closed loop. Every initiative should be traceable back to the signal and the hypothesis behind it, and its result, good or bad, should inform the next decision.',
+          'We will judge it on three things: business impact, how quickly work moves from signal to shipped, and how fast the team learns. It is too early to put numbers on that, so this case has none.',
+        ],
+        scene: {
+          key: 'roadmap',
+          alt: 'Seven phases. The website foundation is done. Content Studio, Generate and Signals are in use. Publishing without developers is being built. Insights is planned. Lifecycle and the closed loop are the longer-term vision.',
         },
       },
     ],
@@ -111,15 +166,31 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
       {
         title: 'Varför bygga ett eget CMS?',
         body: [
-          'Publiceringen var sista steget. De svåra besluten kom tidigare. Vilka ämnen förtjänar en egen artikel? Vem skriver vi för? Vad ska läsaren kunna göra efteråt?',
-          'Jag ville att de besluten skulle styra redan det första utkastet. Därför började vi med bloggen och byggde in det redaktionella arbetet i plattformen.',
+          'Sommaren 2026 bestämde vi oss för att bygga om Mentimeters webbplats från grunden, så att människor och AI-agenter kan arbeta med den tillsammans. Det innebar att lämna Contentful och bygga ett CMS som vi äger själva.',
+          'När vi äger det kan vi själva bestämma hur innehållet struktureras, hur agenter arbetar med det och vilka kontroller som görs innan något publiceras.',
+          'Publiceringen var sista steget. De svåra besluten kom tidigare. Vilka ämnen förtjänar en egen artikel? Vem skriver vi för? Vad ska läsaren kunna göra efteråt? Jag ville att de besluten skulle styra redan det första utkastet. Därför började vi med bloggen och byggde in det redaktionella arbetet i plattformen.',
+        ],
+      },
+      {
+        title: 'Där tillväxtarbetet *fastnar.*',
+        body: [
+          'De flesta growth-team stöter på samma sex begränsningar. De avgjorde vad vi valde att bygga.',
+          'The Growthship är vårt svar: en gemensam grund för att se vad som händer, bestämma vad som ska göras, göra det och lära av det.',
+        ],
+        cards: [
+          { title: 'Utspridd kunskap', body: 'Produktfakta, positionering, kundinsikter och resultatdata finns på olika ställen, och mycket finns bara i huvudet på enskilda personer.' },
+          { title: 'Manuell analys', body: 'Specialister går mellan verktyg och exporter för att förstå vad som har ändrats. En insikt dyker upp först när någon letar efter den.' },
+          { title: 'För många överlämningar', body: 'En enkel ändring på en sida kan passera marknad, copy, design, utveckling, SEO och analys. Varje överlämning innebär väntan.' },
+          { title: 'Begränsad kapacitet', body: 'Hur mycket som blir gjort beror på hur många som har tid. Bra idéer testas aldrig eftersom det kostar för mycket.' },
+          { title: 'Kanaler i silor', body: 'SEO, betald annonsering, lifecycle och produktmarknadsföring har olika verktyg och mål. Det en kanal lär sig når sällan nästa.' },
+          { title: 'Lärdomar som försvinner', body: 'Varje nytt initiativ börjar med att samla ihop sammanhanget igen. Resultaten skrivs ner men påverkar sällan nästa beslut.' },
         ],
       },
       {
         title: 'Från veckans förslag *till publicerad artikel.*',
         body: [
           'Varje vecka lyfter Signals fram nya ämnesförslag. Teamet väljer ett ämne och beskriver vem läsaren är och vad hen behöver hjälp med. Generate skriver ett utkast utifrån det underlaget. I Content Studio granskar en redaktör fakta, bearbetar texten och avgör vad som publiceras.',
-          'Via en MCP-koppling kan teamet också arbeta med Content Studio direkt från Claude Cowork.',
+          'En signal kan vara en artikel som har tappat trafik, ett ämne som allt fler söker på eller en sida som många ser men få klickar på. I stället för att någon går igenom alla verktyg varje vecka kommer förslagen färdiga att ta ställning till.',
         ],
         scene: {
           key: 'system',
@@ -130,10 +201,35 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         title: 'En sökning. *Två olika artiklar.*',
         body: [
           'Ta anonyma frågor som exempel. En lärare vill få med studenter som sällan räcker upp handen. En vd vill att medarbetarna ska våga ta upp svåra frågor på personalmötet. Lärarens artikel kan börja med ”Vilken del ska jag gå igenom igen?” och vd:ns med ”Vad undviker vi att prata om?”',
+          'Samma sak gäller en HR-chef som vill ha ärligare feedback eller en facilitator som vill få liv i en workshop. Generate utgår från underlaget och från gemensam kunskap om produkten och målgruppen, så att varje utkast börjar hos rätt läsare.',
         ],
         scene: {
           key: 'example',
           alt: 'Två artikelidéer om anonyma frågor, en för lärare och en för vd:ar.',
+        },
+      },
+      {
+        title: 'Tre vägar in. *Ett sätt att publicera.*',
+        body: [
+          'Samma innehåll går att nå på tre sätt. En redaktör öppnar det i Content Studio. En marknadsförare ger Generate ett underlag och får ett utkast tillbaka. Eller så ber någon en AI-agent i Claude Cowork, som arbetar mot Content Studio via en MCP-koppling.',
+          'Alla tre använder samma innehållsmodell, komponenter och kontroller, och allt publiceras på samma sätt. Var och en kan välja det arbetssätt som passar uppgiften, och vi underhåller ett system i stället för tre.',
+          'Kopplingen till Claude Cowork är den nyaste av de tre och byggs fortfarande ut. Nästa steg är att fler i teamet börjar använda den.',
+        ],
+        scene: {
+          key: 'interfaces',
+          alt: 'Tre sätt att arbeta med samma innehåll: redigera i Content Studio, ge Generate ett underlag eller be en agent i Claude Cowork. Alla tre leder till ett innehållslager, en redaktörs godkännande och publicering.',
+        },
+      },
+      {
+        title: 'Alla kan börja. *Ändringen avgör granskningen.*',
+        body: [
+          'I det gamla arbetssättet skriver en marknadsförare ett underlag, en designer ritar, en utvecklare bygger och flera personer granskar. Vi vill att mer av det samarbetet sker direkt i en fungerande version.',
+          'Det kräver en stabil grund. Utvecklarna bygger fundamentet, de återanvändbara komponenterna och de automatiska kontrollerna. Inom de ramarna räcker det att en redaktör godkänner en innehållsändring, medan nya komponenter och ny logik fortfarande granskas av utvecklare.',
+          'I dag godkänner en redaktör varje ändring. Nu bygger vi automatisk merge och publicering för ändringar som bara rör innehåll.',
+        ],
+        scene: {
+          key: 'review',
+          alt: 'Två vägar till den publicerade sajten. En innehållsändring går genom automatiska kontroller och en redaktörs godkännande; automatisk merge och publicering byggs nu. En kodändring går genom automatiska kontroller och granskning av utvecklare före deploy.',
         },
       },
       {
@@ -145,6 +241,18 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         scene: {
           key: 'insights',
           alt: 'En loop med fyra moduler. Signals, Generate och Content Studio är i bruk. Insights är planerat: där ska utfallet från publicerade artiklar återkopplas till nästa ämnesval.',
+        },
+      },
+      {
+        title: 'En hjärna. *Flera ytor att agera på.*',
+        body: [
+          'Webbplatsen är det första stället där The Growthship agerar. Tanken är större: ett gemensamt lager av kunskap och analys ovanpå de verktyg som företaget redan använder, där webbplatsen, e-post, meddelanden i appen och betalda kanaler är ytor där arbetet landar.',
+          'Målet på sikt är en sluten loop. Varje initiativ ska gå att spåra tillbaka till signalen och hypotesen bakom det, och resultatet ska påverka nästa beslut, oavsett om det blev bra eller dåligt.',
+          'Vi kommer att bedöma det på tre saker: affärsnytta, hur snabbt arbete går från signal till publicerat och hur fort teamet lär sig. Det är för tidigt att sätta siffror på det, så det här caset innehåller inga.',
+        ],
+        scene: {
+          key: 'roadmap',
+          alt: 'Sju faser. Den nya webbgrunden är klar. Content Studio, Generate och Signals är i bruk. Publicering utan utvecklare byggs nu. Insights är planerat. Lifecycle och den slutna loopen är visionen på längre sikt.',
         },
       },
     ],

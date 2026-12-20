@@ -2,6 +2,8 @@
 
 > **Status:** Unpublished draft, founder-supplied copy (2026-11-10). This file is in `docs/drafts/`: it is not built, has no route, is not in the sitemap and is not in `src/lib/work.ts`.
 >
+> **Superseded 2026-12-20:** the founder confirmed that Mentimeter is an ongoing interim consulting assignment. The published case is `/work/mentimeter/`. The framing below is outdated.
+>
 > **Framing:** Mentimeter is Erik Oliva Werner's **employment / professional leadership experience**. It is **not** a Greow Digital client engagement. The disclosure line at the end must stay on any published version, together with an `employment` badge (as on the RiksTV and Telia cases), never `consultant` or `project`.
 >
 > **Name:** the supplied copy said "Erik Werner"; it is written here as **Erik Oliva Werner**, per the site-wide rule.

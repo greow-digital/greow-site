@@ -554,4 +554,4 @@ grep -rn "Erik Werner" src                    # name inconsistency
 |---|---|---|
 | Pages | `/work/mentimeter/` and `/sv/case/mentimeter/`, founder-supplied copy, short format without testimonial or result figures. Coded scenes instead of raster images, one share image per language. | ✅ EN + SV |
 | Internal links | From the Work index, the AI GTM Systems page and the founder page. | ✅ |
-| Claims | Badge is `consultant` as the founder's brief asks. The AI growth consultant, AI GTM Systems and founder pages still say that Mentimeter is employment and not a Greow client engagement. | ⚠️ Founder to decide before publishing |
+| Claims | Founder confirmed on 2026-12-20 that Mentimeter is an ongoing interim consulting assignment. The badge is `consultant`, and the AI growth consultant, AI GTM Systems and founder pages now say the same. Replaces the employment framing in earlier entries. | ✅ EN + SV |

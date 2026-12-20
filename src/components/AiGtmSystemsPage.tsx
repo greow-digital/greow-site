@@ -318,7 +318,7 @@ export default function AiGtmSystemsPage({ t, lang }: { t: Translations; lang: L
                 )}
               </article>
 
-              {/* Mentimeter — professional experience, not a client engagement or product */}
+              {/* Mentimeter: ongoing interim consulting assignment, not a product */}
               <article className="ai-env-card">
                 <p className="capability-sub">{c.realWorld.mentimeter.name}</p>
                 <h3>{c.realWorld.mentimeter.heading}</h3>

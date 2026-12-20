@@ -45,6 +45,7 @@ const carouselLogos = [
   { src: '/assets/logo-happyvegan.svg', alt: 'Happy Vegan' },
   { src: '/assets/logo-ice.svg', alt: 'Ice' },
   { src: '/assets/logo-linkmobility.svg', alt: 'Link Mobility' },
+  { src: '/assets/logo-mentimeter.svg', alt: 'Mentimeter' },
   { src: '/assets/logo-refapp.svg', alt: 'Refapp' },
   { src: '/assets/logo-rikstv.svg', alt: 'RiksTV' },
   { src: '/assets/logo-strim.svg', alt: 'Strim' },

@@ -52,12 +52,12 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
       {
         title: 'From a weekly signal *to a published post.*',
         body: [
-          'Signals flags content opportunities each week. The team picks one and defines the audience and use case. Generate uses that brief to draft the post. An editor checks the facts, revises the copy and decides what goes live in Content Studio.',
+          'Signals flags content opportunities each week. The team picks one and defines the audience and use case. Generate uses that brief to draft the post. In Content Studio, an editor checks the facts, revises the copy and decides what goes live.',
           'The team can also work with Content Studio from Claude Cowork through an MCP connection.',
         ],
         scene: {
           key: 'system',
-          alt: 'Signals, the audience and the use case shape the AI draft in Generate. Editors review and publish it in Content Studio.',
+          alt: 'Four steps: Signals flags a topic, the team writes a brief with the audience and use case, Generate drafts the post, and an editor reviews and publishes it in Content Studio.',
         },
       },
       {
@@ -73,12 +73,12 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
       {
         title: 'What changed for the team?',
         body: [
-          'The team now has a repeatable way to turn an SEO opportunity into a draft inside its own CMS. The same brief guides the editor’s review. Would this article actually help a lecturer get that first question from a quiet room?',
+          'The team now has a repeatable way to turn an SEO opportunity into a draft inside its own CMS. The same brief guides the editor’s review: would this article actually help a lecturer get that first question from a quiet room?',
           'Next, we plan to build Insights so the team can see which articles lead to sign-ups and use that evidence to choose what to update or write next.',
         ],
         scene: {
           key: 'insights',
-          alt: 'Planned feedback loop from article performance in Insights to the next editorial decision.',
+          alt: 'A loop of four modules. Signals, Generate and Content Studio are in use. Insights is planned: article performance would inform the next editorial decision.',
         },
       },
     ],
@@ -112,18 +112,18 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         title: 'Varför bygga ett eget CMS?',
         body: [
           'Publiceringen var sista steget. De svåra besluten kom tidigare. Vilka ämnen förtjänar en egen artikel? Vem skriver vi för? Vad ska läsaren kunna göra efteråt?',
-          'Jag ville att de besluten skulle styra redan det första utkastet. Vi började med bloggen och byggde in det redaktionella arbetet i plattformen.',
+          'Jag ville att de besluten skulle styra redan det första utkastet. Därför började vi med bloggen och byggde in det redaktionella arbetet i plattformen.',
         ],
       },
       {
         title: 'Från veckans förslag *till publicerad artikel.*',
         body: [
-          'Varje vecka lyfter Signals fram nya ämnesförslag. Teamet väljer ett ämne och beskriver vem läsaren är och vad hen behöver hjälp med. Generate tar fram ett utkast. I Content Studio granskar en redaktör fakta, bearbetar texten och avgör vad som publiceras.',
+          'Varje vecka lyfter Signals fram nya ämnesförslag. Teamet väljer ett ämne och beskriver vem läsaren är och vad hen behöver hjälp med. Generate skriver ett utkast utifrån det underlaget. I Content Studio granskar en redaktör fakta, bearbetar texten och avgör vad som publiceras.',
           'Via en MCP-koppling kan teamet också arbeta med Content Studio direkt från Claude Cowork.',
         ],
         scene: {
           key: 'system',
-          alt: 'Signals, målgrupp och användningsfall styr utkastet i Generate. Redaktören granskar och publicerar i Content Studio.',
+          alt: 'Fyra steg: Signals lyfter fram ett ämne, teamet beskriver målgrupp och användningsfall, Generate skriver ett utkast och en redaktör granskar och publicerar i Content Studio.',
         },
       },
       {
@@ -140,18 +140,18 @@ export const mentimeterCase: Record<Lang, MentimeterCase> = {
         title: 'Vad förändrades för teamet?',
         body: [
           'Teamet kan nu gå från SEO-analys till ett redigerbart utkast i sitt eget CMS. Samma underlag ger redaktören en konkret fråga att granska texten mot. Hjälper den här artikeln verkligen läraren att få den första frågan i en tyst föreläsningssal?',
-          'Nästa steg är Insights. Målet är att se vilka artiklar som leder till registreringar och använda det när teamet väljer vad som ska uppdateras eller skrivas härnäst.',
+          'Nästa steg är att bygga Insights. Målet är att se vilka artiklar som leder till registreringar och använda det när teamet väljer vad som ska uppdateras eller skrivas härnäst.',
         ],
         scene: {
           key: 'insights',
-          alt: 'Planerad återkoppling från publicerade artiklar via Insights till nästa ämnesval.',
+          alt: 'En loop med fyra moduler. Signals, Generate och Content Studio är i bruk. Insights är planerat: där ska utfallet från publicerade artiklar återkopplas till nästa ämnesval.',
         },
       },
     ],
     cta: {
       heading: 'Var fastnar ert innehållsarbete?',
       button: 'Boka ett samtal',
-      service: { label: 'Läs om AI och GTM-system', href: '/sv/ai-gtm-system/' },
+      service: { label: 'Läs om AI GTM-system', href: '/sv/ai-gtm-system/' },
     },
     seo: {
       title: 'Mentimeters AI-plattform för growth | The Growthship | Greow',

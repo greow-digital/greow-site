@@ -50,13 +50,16 @@ export default function MentimeterCaseView({ t, lang, data }: { t: Translations;
 
       {/* STORY: text, then the scene that shows it. The loop is square, so it
           sits beside its text instead of below. */}
-      {data.sections.map((s) => {
+      {data.sections.map((s, i) => {
         const Scene = s.scene && scenes[s.scene.key]
         const beside = s.scene?.key === 'insights'
         return (
           <section key={s.title} className={`section mt-section${beside ? ' is-beside' : ''}`}>
             <div className="container">
               <div className="case-overview">
+                <p className="mt-index reveal" aria-hidden="true">
+                  <b>{`0${i + 1}`}</b>/ {`0${data.sections.length}`}
+                </p>
                 <h2 className="reveal">{accent(s.title)}</h2>
                 <div className="case-overview-body reveal">
                   {s.body.map((p) => (

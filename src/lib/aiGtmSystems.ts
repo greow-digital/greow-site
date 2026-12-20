@@ -330,8 +330,9 @@ const aiGtmEn = {
         'The ambition is to explore how growth organizations can become more connected, proactive and effective by bringing AI, data and execution closer together.',
         'It’s a shift from fragmented processes toward an AI-native operating model.',
       ],
+      cta: 'Read the Mentimeter case study →',
       disclaimer:
-        'This section describes professional experience and an evolving operating model, not a completed commercial software product or a Greow client engagement.',
+        'This section describes an ongoing interim consulting assignment and an evolving operating model, not a completed commercial software product.',
     },
     moreLabel: 'More related work',
     moreCases: ['bnbalyze', 'leadfeeder-dealfront', 'refapp'],
@@ -340,7 +341,7 @@ const aiGtmEn = {
   maturity: {
     label: 'Where things stand',
     h2: 'Built, in development, possible.',
-    intro: 'AI is easy to overpromise. This is the honest split between what I have built, what I am developing in my current role and what we can build together.',
+    intro: 'AI is easy to overpromise. This is the honest split between what I have built, what I am developing in an ongoing interim assignment and what we can build together.',
     columns: [
       {
         key: 'built',
@@ -360,8 +361,8 @@ const aiGtmEn = {
       {
         key: 'dev',
         badge: 'In development',
-        title: 'Explored in my current role',
-        context: 'Mentimeter – professional experience, not a Greow client',
+        title: 'Explored in an ongoing assignment',
+        context: 'Mentimeter, interim consulting',
         items: [
           'The Growthship as an operating model for a growth team',
           'Connecting data sources into shared insights',
@@ -882,8 +883,9 @@ const aiGtmSv: AiGtmContent = {
         'Ambitionen är att utforska hur growth-organisationer kan bli mer sammankopplade, proaktiva och effektiva genom att föra AI, data och genomförande närmare varandra.',
         'Det är ett skifte från splittrade processer mot en AI-native operativ modell.',
       ],
+      cta: 'Läs Mentimeter-caset →',
       disclaimer:
-        'Avsnittet beskriver yrkeserfarenhet och en operativ modell under utveckling, inte en färdig kommersiell mjukvaruprodukt eller ett kunduppdrag för Greow.',
+        'Avsnittet beskriver ett pågående interimsuppdrag som konsult och en operativ modell under utveckling, inte en färdig kommersiell mjukvaruprodukt.',
     },
     moreLabel: 'Mer relaterat arbete',
     moreCases: ['bnbalyze', 'leadfeeder-dealfront', 'refapp'],
@@ -892,7 +894,7 @@ const aiGtmSv: AiGtmContent = {
   maturity: {
     label: 'Var det står idag',
     h2: 'Byggt, under utveckling, möjligt.',
-    intro: 'AI är lätt att överlova. Här är en ärlig uppdelning mellan vad jag har byggt, vad jag utvecklar i min nuvarande roll och vad vi kan bygga tillsammans.',
+    intro: 'AI är lätt att överlova. Här är en ärlig uppdelning mellan vad jag har byggt, vad jag utvecklar i ett pågående interimsuppdrag och vad vi kan bygga tillsammans.',
     columns: [
       {
         key: 'built',
@@ -912,8 +914,8 @@ const aiGtmSv: AiGtmContent = {
       {
         key: 'dev',
         badge: 'Under utveckling',
-        title: 'Utforskas i min nuvarande roll',
-        context: 'Mentimeter – yrkeserfarenhet, inte en Greow-kund',
+        title: 'Utforskas i ett pågående uppdrag',
+        context: 'Mentimeter, interimsuppdrag',
         items: [
           'The Growthship som operativ modell för ett growth-team',
           'Datakällor som kopplas ihop till gemensamma insikter',

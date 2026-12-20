@@ -167,7 +167,7 @@ export default function AiGrowthConsultantPage({ t, lang }: { t: Translations; l
                 )}
               </article>
 
-              {/* Mentimeter — professional leadership experience, not a client case */}
+              {/* Mentimeter: ongoing interim consulting assignment */}
               <article className="ai-env-card">
                 <p className="capability-sub">{c.experience.mentimeter.name}</p>
                 <h3>{c.experience.mentimeter.heading}</h3>

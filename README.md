@@ -38,11 +38,12 @@ Run all three before merging to `main`. Details: `docs/technical-seo.md`.
 | Site-wide schema.org graph | `src/lib/schema.ts` |
 | EN ↔ SV page pairs (sitemap + language switcher) | `src/lib/alternates.ts` |
 | Pages not yet published | `src/lib/routes.ts` |
-| Styles: entry point | `src/app/globals.css` (imports the four files below, in order) |
+| Styles: entry point | `src/app/globals.css` (imports the files below, in order) |
 | Design tokens, light/dark themes, nav, buttons, footer | `src/app/styles/base.css` |
 | Homepage sections + shared card/step patterns | `src/app/styles/home.css` |
 | Work, case studies, service pages, founder, 404 | `src/app/styles/pages.css` |
 | Cross-page refinements (sub-page heroes, section slabs) | `src/app/styles/polish.css` |
+| Mentimeter case: copy, scenes, styles | `src/lib/mentimeter.ts`, `src/components/work/MentimeterScenes.tsx`, `src/app/styles/mentimeter.css` |
 | Coded illustrations (hero engine, capability scenes, sparklines) | `src/components/Illustrations.tsx` |
 | Motion layer (scroll reveal, count-up, cursor spotlight, magnetic buttons) | `src/components/ScrollReveal.tsx` |
 

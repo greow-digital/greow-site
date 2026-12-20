@@ -60,7 +60,7 @@ const en = {
       { name: 'Refapp', slug: 'refapp' },
       { name: 'Leadfeeder', slug: 'leadfeeder-dealfront' },
       { name: 'Funnel', slug: 'funnel' },
-      { name: 'Mentimeter', slug: '' },
+      { name: 'Mentimeter', slug: 'mentimeter' },
     ],
     skillsLabel: 'My experience covers',
     skills: [
@@ -162,10 +162,10 @@ const en = {
     items: [
       {
         key: 'growthship',
-        kicker: 'Mentimeter · professional experience',
+        kicker: 'Mentimeter · interim consulting',
         title: 'The Growthship',
         body: [
-          'Through my professional work at Mentimeter, I’ve been developing the concept of The Growthship, an AI-native Growth & GTM Operating System. The vision is to connect four capabilities:',
+          'Through my interim assignment at Mentimeter, I’ve been developing the concept of The Growthship, an AI-native Growth & GTM Operating System. The vision is to connect four capabilities:',
         ],
         list: [
           'The Bridge: data, insights, analytics and decisions',
@@ -174,7 +174,7 @@ const en = {
           'The Launchpad: experiments, campaigns and execution',
         ],
         outro: 'Together, they represent a more integrated way to operate Growth, where insights connect to action and learning feeds back into the system. It’s an evolving concept and development direction, combining growth strategy, organizational design and hands-on AI experimentation.',
-        note: 'Mentimeter is my employer. This is professional experience, not a Greow client engagement or a product.',
+        note: 'This is an ongoing interim consulting assignment. The Growthship is an operating model, not a product for sale.',
         links: [] as { label: string; href: string }[],
       },
       {
@@ -355,7 +355,7 @@ const sv: FounderContent = {
       { name: 'Refapp', slug: 'refapp' },
       { name: 'Leadfeeder', slug: 'leadfeeder-dealfront' },
       { name: 'Funnel', slug: 'funnel' },
-      { name: 'Mentimeter', slug: '' },
+      { name: 'Mentimeter', slug: 'mentimeter' },
     ],
     skillsLabel: 'Min erfarenhet omfattar',
     skills: [
@@ -457,10 +457,10 @@ const sv: FounderContent = {
     items: [
       {
         key: 'growthship',
-        kicker: 'Mentimeter · yrkeserfarenhet',
+        kicker: 'Mentimeter · interimsuppdrag',
         title: 'The Growthship',
         body: [
-          'Genom mitt arbete på Mentimeter har jag utvecklat konceptet The Growthship, ett AI-native Growth & GTM Operating System. Visionen är att koppla ihop fyra förmågor:',
+          'Genom mitt interimsuppdrag på Mentimeter har jag utvecklat konceptet The Growthship, ett AI-native Growth & GTM Operating System. Visionen är att koppla ihop fyra förmågor:',
         ],
         list: [
           'The Bridge: data, insikter, analys och beslut',
@@ -469,7 +469,7 @@ const sv: FounderContent = {
           'The Launchpad: experiment, kampanjer och genomförande',
         ],
         outro: 'Tillsammans utgör de ett mer integrerat sätt att driva growth, där insikter kopplas till handling och lärande matas tillbaka in i systemet. Det är ett koncept och en utvecklingsriktning under utveckling, som kombinerar tillväxtstrategi, organisationsdesign och praktiska AI-experiment.',
-        note: 'Mentimeter är min arbetsgivare. Det här är yrkeserfarenhet, inte ett kunduppdrag för Greow eller en produkt.',
+        note: 'Det här är ett pågående interimsuppdrag som konsult. The Growthship är en operativ modell, inte en produkt till salu.',
         links: [],
       },
       {

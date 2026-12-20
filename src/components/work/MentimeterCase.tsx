@@ -4,11 +4,16 @@ import type { Translations } from '@/lib/translations'
 import { workBase, engagementKind, engagementKindLabel, type Lang } from '@/lib/work'
 import type { MentimeterCase, MentimeterScene } from '@/lib/mentimeter'
 import Footer from '@/components/Footer'
-import { GrowthshipHero, SystemScene, ExampleScene, InsightsScene } from './MentimeterScenes'
+import { GrowthshipHero, SystemScene, ExampleScene, InterfacesScene, ReviewScene, InsightsScene, RoadmapScene, MapScene, OpportunityScene } from './MentimeterScenes'
 
 const scenes: Record<MentimeterScene, typeof SystemScene> = {
   system: SystemScene,
   example: ExampleScene,
+  map: MapScene,
+  opportunity: OpportunityScene,
+  interfaces: InterfacesScene,
+  review: ReviewScene,
+  roadmap: RoadmapScene,
   insights: InsightsScene,
 }
 
@@ -48,17 +53,17 @@ export default function MentimeterCaseView({ t, lang, data }: { t: Translations;
         </div>
       </section>
 
-      {/* STORY: text, then the scene that shows it. The loop is square, so it
-          sits beside its text instead of below. */}
+      {/* STORY: text, then the scene that shows it. The loop and the roadmap are
+          narrow, so they sit beside their text instead of below. */}
       {data.sections.map((s, i) => {
         const Scene = s.scene && scenes[s.scene.key]
-        const beside = s.scene?.key === 'insights'
+        const beside = s.scene?.key === 'insights' || s.scene?.key === 'roadmap'
         return (
           <section key={s.title} className={`section mt-section${beside ? ' is-beside' : ''}`}>
             <div className="container">
               <div className="case-overview">
                 <p className="mt-index reveal" aria-hidden="true">
-                  <b>{`0${i + 1}`}</b>/ {`0${data.sections.length}`}
+                  <b>{String(i + 1).padStart(2, '0')}</b>/ {String(data.sections.length).padStart(2, '0')}
                 </p>
                 <h2 className="reveal">{accent(s.title)}</h2>
                 <div className="case-overview-body reveal">
@@ -66,6 +71,16 @@ export default function MentimeterCaseView({ t, lang, data }: { t: Translations;
                     <p key={p}>{p}</p>
                   ))}
                 </div>
+                {s.cards && (
+                  <ol className="mt-limits">
+                    {s.cards.map((card) => (
+                      <li key={card.title} className="reveal">
+                        <h3>{card.title}</h3>
+                        <p>{card.body}</p>
+                      </li>
+                    ))}
+                  </ol>
+                )}
                 {Scene && (
                   <figure className="mt-figure reveal" role="img" aria-label={s.scene!.alt}>
                     <Scene lang={lang} />

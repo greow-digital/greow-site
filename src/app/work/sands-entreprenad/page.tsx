@@ -1,38 +1,43 @@
 import type { Metadata } from 'next'
 import Nav from '@/components/Nav'
 import ScrollReveal from '@/components/ScrollReveal'
-import CaseStudyView from '@/components/work/CaseStudy'
+import SandsCaseView from '@/components/work/SandsCase'
 import { translations } from '@/lib/translations'
-import { caseStudies, caseJsonLd } from '@/lib/work'
+import { caseJsonLd } from '@/lib/work'
+import { plainTitle } from '@/lib/mentimeter'
+import { sandsCase } from '@/lib/sands'
 
 const t = translations.en
-const data = caseStudies.en['sands-entreprenad']
+const data = sandsCase.en
 const SITE_URL = 'https://greow.digital'
-const OG_IMAGE = `${SITE_URL}/images/og-greow-en.jpg`
-const URL_PATH = `${SITE_URL}/work/sands-entreprenad/`
+const EN_URL = `${SITE_URL}/work/sands-entreprenad/`
+const SV_URL = `${SITE_URL}/sv/case/sands-entreprenad/`
+const OG_IMAGE = { url: `${SITE_URL}${data.heroImage.src}`, width: 1200, height: 630, alt: data.heroImage.alt }
 
 export const metadata: Metadata = {
-  title: data.seo?.title ?? `${data.client} — Case study · Greow`,
-  description: data.seo?.description ?? data.intro,
+  title: data.seo.title,
+  description: data.seo.description,
   alternates: {
-    canonical: URL_PATH,
-    languages: {
-      en: URL_PATH,
-      sv: `${SITE_URL}/sv/case/sands-entreprenad/`,
-      'x-default': URL_PATH,
-    },
+    canonical: EN_URL,
+    languages: { en: EN_URL, sv: SV_URL, 'x-default': EN_URL },
   },
   openGraph: {
-    title: data.seo?.title ?? `${data.client} — ${data.title}`,
-    description: data.seo?.description ?? data.intro,
-    url: URL_PATH,
+    title: data.seo.title,
+    description: data.seo.description,
+    url: EN_URL,
     type: 'article',
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${data.client} — Case study` }],
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: data.seo.title,
+    description: data.seo.description,
+    images: [OG_IMAGE],
   },
 }
 
 export default function SandsCaseEn() {
-  const jsonLd = caseJsonLd('en', data)
+  const jsonLd = caseJsonLd('en', { ...data, title: plainTitle(data.title) })
   return (
     <>
       <script
@@ -41,7 +46,7 @@ export default function SandsCaseEn() {
       />
       <Nav t={t.nav} lang="en" />
       <main id="main">
-        <CaseStudyView t={t} lang="en" data={data} />
+        <SandsCaseView t={t} lang="en" data={data} />
       </main>
       <ScrollReveal />
     </>

@@ -5,3 +5,4 @@
 @import './styles/pages.css';   /* work, case studies, service pages, founder, 404 */
 @import './styles/polish.css';  /* cross-page refinements layered on top */
 @import './styles/mentimeter.css'; /* Mentimeter case: layout and coded scenes */
+@import './styles/sands.css';      /* Sands case: hero and coded scenes, on top of mentimeter.css */

@@ -1,0 +1,118 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   SANDS CASE (/work/sands-entreprenad/): hero and coded scenes
+   Builds on mentimeter.css (layout, .mt-card, .mt-chip, .mt-limits …), so the
+   two cases read as one series. Dark glass is the system, paper is the
+   client's world, salmon is the choice that matters.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Hero: Sands' site in a browser, an enquiry leaving it ── */
+.sd-visual { max-width: 640px; }
+.sd-hv { position: relative; aspect-ratio: 1 / 0.92; font-size: max(12px, 2.05cqw); line-height: 1.4; color: #F3F7F4; }
+.sd-browser {
+  position: absolute; right: 0; top: 4%; width: 92%;
+  border-radius: 1.2em; overflow: hidden; background: var(--ink-2);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5), 0 0 0 0.45em rgba(255, 255, 255, 0.03);
+  rotate: 2deg;
+  animation: hvIn 1s var(--ease) 0.4s both;
+}
+.sd-bar { display: flex; align-items: center; gap: 1em; height: 2.6em; padding: 0 1em; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.sd-bar .hv-dots i { background: rgba(255, 255, 255, 0.22); }
+.sd-bar .hv-dots i:first-child { background: var(--salmon); }
+.sd-url {
+  font-family: var(--font-mono-stack); font-size: max(11px, 0.82em); letter-spacing: 0.04em;
+  padding: 0.3em 0.9em; border-radius: 100px; background: rgba(255, 255, 255, 0.07); color: rgba(243, 247, 244, 0.7);
+}
+.sd-browser img { display: block; width: 100%; height: auto; }
+.sd-request {
+  position: absolute; left: 0; bottom: 3%; width: max(46%, 220px); z-index: 2; gap: 0.75em;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  animation: hvIn 1s var(--ease) 0.75s both, hvFloat 9s ease-in-out 2s infinite;
+}
+.sd-request-title { font-family: var(--font-heading), Arial, sans-serif; font-weight: 600; font-size: 1.3em; letter-spacing: -0.02em; line-height: 1.1; }
+.sd-request .mt-brief > div { grid-template-columns: 5.5em 1fr; align-items: baseline; padding: 0.55em 0; }
+.sd-request .mt-brief dd { font-size: 1.05em; }
+.sd-sent {
+  display: flex; align-items: center; gap: 0.6em; padding: 0.6em 0.8em; border-radius: 0.9em;
+  font-size: max(11px, 0.9em); font-weight: 500; color: #F3F7F4;
+  background: rgba(255, 135, 115, 0.16); border: 1px solid rgba(255, 135, 115, 0.5);
+}
+.sd-sent .hv-tick { background: var(--salmon); color: var(--ink); }
+.sd-sent .hv-tick svg { stroke-width: 3.4; }
+.mt-chip.sd-chip { left: auto; right: 4%; top: auto; bottom: 10%; translate: none; animation: hvIn 1s var(--ease) 1s both; }
+
+/* ── Results: dark panel, 5 → 30, then four figures ── */
+.sd-results {
+  border-color: transparent;
+  background:
+    radial-gradient(50% 80% at 85% 10%, rgba(30, 115, 114, 0.55) 0%, transparent 70%),
+    radial-gradient(40% 60% at 0% 100%, rgba(255, 135, 115, 0.14) 0%, transparent 70%),
+    var(--ink);
+}
+.sd-results-in { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.4em; align-items: center; padding: 3.2em; font-size: max(13px, 1.2cqw); }
+.sd-ba { display: grid; grid-template-columns: auto auto 1fr; align-items: end; gap: 1.6em; }
+.sd-ba > div { display: grid; gap: 0.35em; }
+.sd-big { font-size: 6em; line-height: 0.85; letter-spacing: -0.05em !important; }
+.sd-before .sd-big { color: rgba(243, 247, 244, 0.32); }
+.sd-after .sd-big {
+  font-size: 11em;
+  background: var(--em-grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sd-ba .mt-mono { margin-top: 0.8em; text-transform: uppercase; letter-spacing: 0.14em; color: var(--turquoise); }
+.sd-before .mt-mono { color: rgba(243, 247, 244, 0.5); }
+.sd-ba small { font-size: 1.15em; color: rgba(243, 247, 244, 0.75); }
+.sd-arrow {
+  width: 3.4em; height: 3.4em; margin-bottom: 3.6em; border-radius: 50%; display: grid; place-items: center;
+  background: var(--salmon); color: var(--ink); box-shadow: 0 0 0 0.5em rgba(255, 135, 115, 0.15);
+}
+.sd-arrow svg { width: 1.5em; height: 1.5em; }
+.sd-stats { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0.9em; }
+.sd-stats li {
+  display: flex; flex-direction: column; gap: 0.5em; padding: 1.15em 1.2em 1.25em; border-radius: 1.3em;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sd-stats b { font-size: 2.5em; line-height: 1; letter-spacing: -0.04em; color: #F3F7F4; }
+.sd-stats b span { font-size: 0.45em; margin-left: 0.2em; letter-spacing: 0; color: var(--salmon-light); }
+.sd-stats small { font-size: 1em; color: rgba(243, 247, 244, 0.72); }
+.sd-stats .is-new { background: var(--jungle); border-color: rgba(165, 219, 194, 0.35); }
+.sd-stats .is-new b { font-size: 1.9em; }
+
+/* ── Model: three ways to bill crossed out, one chosen ── */
+.sd-model { background: linear-gradient(160deg, var(--tint) 0%, #D3EADF 100%); border-color: transparent; }
+.sd-model-in { padding: 2.4em; font-size: max(13px, 2.3cqw); display: grid; gap: 1.2em; }
+.sd-crossed { list-style: none; display: grid; }
+.sd-crossed li { display: flex; align-items: center; justify-content: space-between; gap: 1em; padding: 0.85em 0.2em; border-bottom: 1px solid var(--line); }
+.sd-crossed li:first-child { border-top: 1px solid var(--line); }
+.sd-crossed s {
+  font-family: var(--font-heading), Arial, sans-serif; font-weight: 600; font-size: 1.6em; letter-spacing: -0.02em; color: var(--fg-3);
+  text-decoration-color: var(--salmon); text-decoration-thickness: 2px;
+}
+.sd-crossed .mt-role { background: none; color: var(--fg-3); border-color: var(--line-2); }
+.sd-chosen { flex-direction: row; align-items: center; justify-content: space-between; gap: 1.2em; padding: 1.4em 1.5em; background: var(--ink); box-shadow: 0 24px 50px rgba(25, 91, 90, 0.25); }
+.sd-chosen > span:first-child { display: grid; gap: 0.4em; }
+.sd-chosen b { font-size: 1.8em; line-height: 1.05; letter-spacing: -0.03em; }
+.sd-chosen small { font-size: 0.9em; color: rgba(243, 247, 244, 0.75); }
+.sd-tick { flex: none; width: 2.8em; height: 2.8em; border-radius: 50%; display: grid; place-items: center; background: var(--salmon); color: var(--ink); }
+.sd-tick svg { width: 1.3em; height: 1.3em; }
+
+/* ── Eight cards: four across ── */
+.mt-limits.sd-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1000px) {
+  .mt-limits.sd-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-results-in { grid-template-columns: minmax(0, 1fr); padding: 2.4em; }
+}
+@media (max-width: 768px) {
+  .mt-limits.sd-four { grid-template-columns: 1fr; }
+  .sd-results-in { padding: 1.6em; font-size: 13px; }
+  .sd-big { font-size: 4.5em; }
+  .sd-after .sd-big { font-size: 7.5em; }
+  .sd-arrow { margin-bottom: 2.6em; width: 2.8em; height: 2.8em; }
+  .sd-stats { grid-template-columns: 1fr; }
+  .sd-model-in { padding: 1.6em; font-size: 14px; }
+  .mt-chip.sd-chip { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-browser, .sd-request, .mt-chip.sd-chip { animation: none; }
+}

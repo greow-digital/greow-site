@@ -4,11 +4,17 @@ import type { Translations } from '@/lib/translations'
 import { workBase, engagementKind, engagementKindLabel, type Lang } from '@/lib/work'
 import type { SandsCase, SandsScene } from '@/lib/sands'
 import Footer from '@/components/Footer'
-import { SandsHero, ResultsScene, ModelScene } from './SandsScenes'
+import { SandsHero, MapScene, FlowScene, PriceScene, ProofScene, ReviewScene, ResultsScene, ModelScene, RoadmapScene } from './SandsScenes'
 
 const scenes: Record<SandsScene, typeof ResultsScene> = {
+  map: MapScene,
+  flow: FlowScene,
+  price: PriceScene,
+  proof: ProofScene,
+  review: ReviewScene,
   results: ResultsScene,
   model: ModelScene,
+  roadmap: RoadmapScene,
 }
 
 // "Six times more *enquiries.*" → the marked phrase in the italic accent
@@ -48,11 +54,11 @@ export default function SandsCaseView({ t, lang, data }: { t: Translations; lang
         </div>
       </section>
 
-      {/* STORY: text, then the cards or the scene that shows it. The billing
-          model is narrow, so it sits beside its text. */}
+      {/* STORY: text, then the cards and/or the scene that shows it. The
+          billing model and the roadmap are narrow, so they sit beside it. */}
       {data.sections.map((s, i) => {
         const Scene = s.scene && scenes[s.scene.key]
-        const beside = s.scene?.key === 'model'
+        const beside = s.scene?.key === 'model' || s.scene?.key === 'roadmap'
         return (
           <section key={s.title} className={`section mt-section${beside ? ' is-beside' : ''}`}>
             <div className="container">

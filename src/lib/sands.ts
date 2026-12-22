@@ -61,7 +61,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         ],
       },
       {
-        title: 'Built by one person. *Run from one place.*',
+        title: 'Built by *one* person. *Run from one place.*',
         body: [
           'What is unique here is not a single feature but how it is built. It is just me. I run the site, SEO, ads and lead flow from one place, and AI agents do the work.',
           'Everything connects in one system that Sands owns. Visitors come in through organic search, Google Ads, the Google Business Profile, AI answers in Google and ChatGPT. They land on the page that matches what they searched for: a service, a town, a price or a landing page for an ad.',
@@ -239,7 +239,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         ],
       },
       {
-        title: 'Byggt av en person. *Styrt från ett ställe.*',
+        title: 'Byggt av *en* person. *Styrt från ett ställe.*',
         body: [
           'Det unika här är inte en enskild funktion utan hur det är byggt. Det är bara jag. Sajt, SEO, annonser och leadflöde styr jag från ett och samma ställe, och AI-agenter gör jobbet.',
           'Allt hänger ihop i ett system som Sands äger. Besökare kommer in via organisk sökning, Google Ads, Googles företagsprofil, AI-svar i Google och ChatGPT. De landar på den sida som matchar det de sökte: en tjänst, en ort, ett pris eller en landningssida för en annons.',

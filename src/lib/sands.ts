@@ -32,7 +32,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
     slug: 'sands-entreprenad',
     client: 'Sands Entreprenad',
     title: 'From 5 to *30 leads a month* for Sands Entreprenad.',
-    intro: 'Sands lays roofs in Stockholm. We built their whole digital customer acquisition from the ground up with AI agents: the site, advertising, Google presence and lead flow. We only get paid when it turns into a deal.',
+    intro: 'Sands lays roofs in Stockholm. I built their whole digital customer acquisition from the ground up with AI agents: the site, advertising, Google presence and lead flow. I only get paid when it turns into a deal.',
     meta: [
       { label: 'Role', value: 'Growth partner, responsible for all customer acquisition' },
       { label: 'Scope', value: 'Website, Google Ads, Google profile and lead flow' },
@@ -45,12 +45,12 @@ export const sandsCase: Record<Lang, SandsCase> = {
         body: [
           'Sands Entreprenad has laid more than 2,500 roofs since 2016 and is rated 4.8 out of 5 by its customers. The craftsmanship was never the problem. The problem was that almost nobody found them on their own.',
           'Sands had a website, but it was neglected and nobody worked on the digital side. Jobs came through quote sites, where you pay to take part in the bidding with no guarantees and the platform owns the customer relationship. Their own channels brought in very few leads. There was no budget to hire someone for it, and traditional agencies feel expensive for very little in return. For a smaller business, neither is an option.',
-          'We proposed something else: we build a channel Sands owns outright, we run it, and we only get paid when it brings in deals. The numbers work because the work is agentic. AI agents build, test, advertise and measure, and a person sets the direction and approves.',
+          'I proposed something else: I build a channel Sands owns outright, I run it, and I only get paid when it brings in deals. The numbers work because the work is agentic. AI agents build, test, advertise and measure, and I set the direction and approve.',
         ],
       },
       {
         title: 'Great craftsmanship. *Nobody running digital.*',
-        body: ['Most trade businesses are where Sands was. These six things decided what we built.'],
+        body: ['Most trade businesses are where Sands was. These six things decided what I built.'],
         cards: [
           { title: 'The website stands still', body: 'There is a site, but nobody has touched it in a long time. No one has the time or the job of making it bring in customers.' },
           { title: 'Quote sites charge to compete', body: 'You pay to bid on jobs, up against everyone else, with no guarantee of winning anything.' },
@@ -61,11 +61,19 @@ export const sandsCase: Record<Lang, SandsCase> = {
         ],
       },
       {
-        title: 'One platform. *Many ways in.*',
+        title: 'Built by one person. *Run from one place.*',
         body: [
+          'What is unique here is not a single feature but how it is built. It is just me. I run the site, SEO, ads and lead flow from one place, and AI agents do the work.',
           'Everything connects in one system that Sands owns. Visitors come in through organic search, Google Ads, the Google Business Profile, AI answers in Google and ChatGPT. They land on the page that matches what they searched for: a service, a town, a price or a landing page for an ad.',
           'Every path ends in the same question flow and the same lead flow. The enquiry reaches Sands by email within seconds, is logged with channel, page and keyword, and the customer gets a confirmation. The measurement feeds back into the advertising and into the next rebuild of the site.',
-          'That is why we can answer the question an agency rarely can: which search led to which job.',
+          'That is why I can answer the question an agency rarely can: which search led to which job.',
+        ],
+        cards: [
+          { title: 'An agentic website', body: 'The site is built with AI agents and they keep developing it. I set the direction and approve.' },
+          { title: 'A new visual identity', body: 'Sands has a completely new look, with real project photos and drone shots, gathered in a design system.' },
+          { title: 'SEO that shows up in Google and ChatGPT', body: 'More than 120 pages of service pages, subpages, blog posts and calculators make Sands visible in ChatGPT, which already brings in leads.' },
+          { title: 'Ads run with AI', body: 'Google Ads is run via Cogny in fixed sessions. The AI proposes, and I approve every change.' },
+          { title: 'An automated lead flow', body: 'Every enquiry reaches Sands within seconds, with channel, page and keyword.' },
         ],
         scene: {
           key: 'map',
@@ -99,7 +107,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
       {
         title: 'Ads run *in fixed sessions.*',
         body: [
-          'Google Ads runs agentically via Cogny, which gives the agents read and write access to the ad account, GA4, Search Console and Tag Manager. The agent analyses, proposes and carries out. Every change in the account is approved by a person before it is made.',
+          'Google Ads runs agentically via Cogny, which gives the agents read and write access to the ad account, GA4, Search Console and Tag Manager. The agent analyses, proposes and carries out. I approve every change in the account before it is made.',
           'Ad traffic lands on dedicated conversion pages with no menu and no links out: one for people searching for a roofer, where ratings, number of roofs and warranty come before the first question, and one for people searching for a roof replacement, with the price calculator at the top.',
           'The work runs in four recurring sessions instead of whenever someone has time. One kind of change is made at a time, so the next weekly report can say what it did.',
         ],
@@ -114,7 +122,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         title: 'The proof *on the first screen.*',
         body: [
           'A new roof is a big purchase from a firm you have never heard of. That is why the proof sits where the visitor starts reading, not at the bottom of the page.',
-          'We gathered the ratings from BraByggare, Offerta, Servicefinder and Google in one place, word for word and with the source. We optimised the Google Business Profile and asked customers to leave a review there. And we got Sands to start photographing their best roofs with a drone, so the site shows real jobs instead of stock photos.',
+          'I gathered the ratings from BraByggare, Offerta, Servicefinder and Google in one place, word for word and with the source. I optimised the Google Business Profile and asked customers to leave a review there. And I got Sands to start photographing their best roofs with a drone, so the site shows real jobs instead of stock photos.',
         ],
         cards: [
           { title: '109 reviews', body: '4.8 out of 5 on average from four platforms, visible in the hero on the homepage and the landing pages.' },
@@ -128,7 +136,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         },
       },
       {
-        title: 'The agents build. *A person approves.*',
+        title: 'The agents build. *I approve.*',
         body: [
           'The whole site is built by AI agents: design, code and copy across more than 120 pages. I set the direction, give feedback section by section and approve every change before it reaches production.',
           'It works because the guardrails are firm. The brand’s rules for copy, prices and button labels live in the code and are checked automatically. 42 flow tests run through every path to an enquiry on a mobile screen before each release. No change goes live if a check is red.',
@@ -166,9 +174,9 @@ export const sandsCase: Record<Lang, SandsCase> = {
       {
         title: 'Paid for deals. *Nothing else.*',
         body: [
-          'We do not charge by the hour. We have no retainer. We do not even charge per lead. Greow gets paid when Sands makes a deal, and only then.',
-          'That changes what gets built. An agency that sells hours profits when the work takes time. An agency that sells leads profits from many enquiries, whatever their quality. We only earn on what Sands earns on, so we build what leads to a roof being laid.',
-          'The model works because the work is agentic. When agents do the building, the testing and the ongoing analysis, we can take a risk a traditional agency cannot afford.',
+          'I do not charge by the hour. I have no retainer. I do not even charge per lead. Greow gets paid when Sands makes a deal, and only then.',
+          'That changes what gets built. An agency that sells hours profits when the work takes time. An agency that sells leads profits from many enquiries, whatever their quality. I only earn on what Sands earns on, so I build what leads to a roof being laid.',
+          'The model works because the work is agentic. When agents do the building, the testing and the ongoing analysis, I can take a risk a traditional agency cannot afford.',
         ],
         scene: {
           key: 'model',
@@ -202,7 +210,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
     slug: 'sands-entreprenad',
     client: 'Sands Entreprenad',
     title: 'Från 5 till *30 leads i månaden* för Sands Entreprenad.',
-    intro: 'Sands lägger tak i Stockholm. Vi byggde hela deras digitala kundanskaffning från grunden med AI-agenter: sajt, annonsering, Google-närvaro och leadflöde. Vi får bara betalt när det blir affär.',
+    intro: 'Sands lägger tak i Stockholm. Jag byggde hela deras digitala kundanskaffning från grunden med AI-agenter: sajt, annonsering, Google-närvaro och leadflöde. Jag får bara betalt när det blir affär.',
     meta: [
       { label: 'Roll', value: 'Growth-partner med ansvar för hela kundanskaffningen' },
       { label: 'Omfattning', value: 'Sajt, Google Ads, Google-profil och leadflöde' },
@@ -215,12 +223,12 @@ export const sandsCase: Record<Lang, SandsCase> = {
         body: [
           'Sands Entreprenad har lagt över 2 500 tak sedan 2016 och har 4,8 av 5 i betyg från sina kunder. Hantverket var aldrig problemet. Problemet var att nästan ingen hittade dem på egen hand.',
           'Sands hade en webb, men den var eftersatt och ingen jobbade med det digitala. Jobben kom via offertsajter, där man betalar för att få vara med i budgivningen utan garantier och plattformen äger kundrelationen. De egna kanalerna gav väldigt få leads. Det fanns ingen budget för att anställa någon för det, och traditionella byråer upplevs som väldigt dyra och ger lite för pengarna. För en mindre aktör är inget av det ett alternativ.',
-          'Vi föreslog något annat: vi bygger en egen kanal som Sands äger fullt ut, vi driver den, och vi får bara betalt när den ger affärer. Det gick att räkna hem eftersom arbetet görs agentiskt. AI-agenter bygger, testar, annonserar och mäter, och en människa bestämmer riktningen och godkänner.',
+          'Jag föreslog något annat: jag bygger en egen kanal som Sands äger fullt ut, jag driver den, och jag får bara betalt när den ger affärer. Det gick att räkna hem eftersom arbetet görs agentiskt. AI-agenter bygger, testar, annonserar och mäter, och jag bestämmer riktningen och godkänner.',
         ],
       },
       {
         title: 'Bra hantverk. *Ingen som sköter det digitala.*',
-        body: ['De flesta hantverksföretag sitter i samma läge som Sands gjorde. De här sex sakerna avgjorde vad vi byggde.'],
+        body: ['De flesta hantverksföretag sitter i samma läge som Sands gjorde. De här sex sakerna avgjorde vad jag byggde.'],
         cards: [
           { title: 'Webben står still', body: 'Sajten finns, men ingen har rört den på länge. Ingen har tid eller ansvar för att den ska ge kunder.' },
           { title: 'Offertsajterna tar betalt', body: 'Man betalar för att få lägga bud på jobb, i konkurrens med alla andra och utan garanti för att vinna något.' },
@@ -231,11 +239,19 @@ export const sandsCase: Record<Lang, SandsCase> = {
         ],
       },
       {
-        title: 'En plattform. *Flera vägar in.*',
+        title: 'Byggt av en person. *Styrt från ett ställe.*',
         body: [
+          'Det unika här är inte en enskild funktion utan hur det är byggt. Det är bara jag. Sajt, SEO, annonser och leadflöde styr jag från ett och samma ställe, och AI-agenter gör jobbet.',
           'Allt hänger ihop i ett system som Sands äger. Besökare kommer in via organisk sökning, Google Ads, Googles företagsprofil, AI-svar i Google och ChatGPT. De landar på den sida som matchar det de sökte: en tjänst, en ort, ett pris eller en landningssida för en annons.',
           'Varje väg slutar i samma frågeflöde och samma leadflöde. Förfrågan går till Sands som mejl inom sekunder, loggas med kanal, sida och sökord, och kunden får en bekräftelse. Mätningen förs tillbaka till annonseringen och till nästa ombyggnad av sajten.',
-          'Därför kan vi svara på frågan som en byrå sällan kan svara på: vilken sökning gav vilket jobb.',
+          'Därför kan jag svara på frågan som en byrå sällan kan svara på: vilken sökning gav vilket jobb.',
+        ],
+        cards: [
+          { title: 'En agentisk webb', body: 'Sajten är byggd med AI-agenter och utvecklas löpande av dem. Jag sätter riktningen och godkänner.' },
+          { title: 'En ny visuell identitet', body: 'Sands har fått ett helt nytt uttryck, med riktiga projektbilder och drönarfoton, samlat i ett designsystem.' },
+          { title: 'SEO som syns i både Google och ChatGPT', body: 'Över 120 sidor med tjänstesidor, undersidor, blogginlägg och kalkylatorer gör att Sands syns i ChatGPT, och där kommer det redan in leads.' },
+          { title: 'Annonser som styrs med AI', body: 'Google Ads sköts via Cogny på fasta pass. AI:n föreslår, och jag godkänner varje ändring.' },
+          { title: 'Automatiserat leadflöde', body: 'Varje förfrågan når Sands inom sekunder, med kanal, sida och sökord.' },
         ],
         scene: {
           key: 'map',
@@ -269,7 +285,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
       {
         title: 'Annonser som sköts *på fasta pass.*',
         body: [
-          'Google Ads körs agentiskt via Cogny, som ger agenterna läs- och skrivåtkomst till annonskontot, GA4, Search Console och Tag Manager. Agenten analyserar, föreslår och genomför. Varje ändring i kontot godkänns av en människa innan den görs.',
+          'Google Ads körs agentiskt via Cogny, som ger agenterna läs- och skrivåtkomst till annonskontot, GA4, Search Console och Tag Manager. Agenten analyserar, föreslår och genomför. Jag godkänner varje ändring i kontot innan den görs.',
           'Annonstrafiken landar på egna konverteringssidor utan meny och utan länkar ut: en för den som söker en takläggare, där betyg, antal tak och garanti står före första frågan, och en för den som söker takbyte, med priskalkylen överst.',
           'Arbetet går på fyra återkommande pass i stället för när någon har tid. En sorts ändring görs i taget, så att nästa veckorapport kan säga vad den gav.',
         ],
@@ -284,7 +300,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         title: 'Bevisen *i första skärmen.*',
         body: [
           'Ett takbyte är ett stort köp från en firma man aldrig hört talas om. Därför ligger bevisen där besökaren börjar läsa, inte längst ner på sidan.',
-          'Vi samlade betygen från BraByggare, Offerta, Servicefinder och Google på ett ställe, ordagrant och med källa. Vi optimerade Googles företagsprofil och bad kunderna lämna omdöme där. Och vi fick Sands att börja fota sina finaste tak med drönare, så att sajten visar riktiga jobb i stället för bildbanksbilder.',
+          'Jag samlade betygen från BraByggare, Offerta, Servicefinder och Google på ett ställe, ordagrant och med källa. Jag optimerade Googles företagsprofil och bad kunderna lämna omdöme där. Och jag fick Sands att börja fota sina finaste tak med drönare, så att sajten visar riktiga jobb i stället för bildbanksbilder.',
         ],
         cards: [
           { title: '109 omdömen', body: '4,8 av 5 i snitt från fyra plattformar, synliga i heron på startsidan och landningssidorna.' },
@@ -298,7 +314,7 @@ export const sandsCase: Record<Lang, SandsCase> = {
         },
       },
       {
-        title: 'Agenterna bygger. *En människa godkänner.*',
+        title: 'Agenterna bygger. *Jag godkänner.*',
         body: [
           'Hela sajten är byggd av AI-agenter: design, kod och text på över 120 sidor. Jag sätter riktningen, ger återkoppling sektion för sektion och godkänner varje ändring innan den når produktion.',
           'Det fungerar eftersom ramarna är hårda. Varumärkets regler för copy, priser och knapptexter ligger i koden och kontrolleras automatiskt. 42 flödestester går igenom varje väg till en förfrågan på en mobilskärm före varje släpp. Ingen ändring går live om en kontroll är röd.',
@@ -336,9 +352,9 @@ export const sandsCase: Record<Lang, SandsCase> = {
       {
         title: 'Betalt för affärer. *Inget annat.*',
         body: [
-          'Vi tar inte betalt per timme. Vi har ingen retainer. Vi tar inte ens betalt per lead. Greow får betalt när Sands gör affär, och bara då.',
-          'Det ändrar vad som blir byggt. En byrå som säljer timmar tjänar på att arbetet tar tid. En byrå som säljer leads tjänar på många förfrågningar, oavsett kvalitet. Vi tjänar bara på det som Sands tjänar på, så vi bygger det som leder till ett lagt tak.',
-          'Modellen går ihop eftersom arbetet är agentiskt. När agenter gör bygget, testerna och den löpande analysen kan vi ta risken som en traditionell byrå inte har råd med.',
+          'Jag tar inte betalt per timme. Jag har ingen retainer. Jag tar inte ens betalt per lead. Greow får betalt när Sands gör affär, och bara då.',
+          'Det ändrar vad som blir byggt. En byrå som säljer timmar tjänar på att arbetet tar tid. En byrå som säljer leads tjänar på många förfrågningar, oavsett kvalitet. Jag tjänar bara på det som Sands tjänar på, så jag bygger det som leder till ett lagt tak.',
+          'Modellen går ihop eftersom arbetet är agentiskt. När agenter gör bygget, testerna och den löpande analysen kan jag ta risken som en traditionell byrå inte har råd med.',
         ],
         scene: {
           key: 'model',

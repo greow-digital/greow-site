@@ -5,7 +5,9 @@
 
 export const business = {
   name: 'Greow',
-  legalName: 'Greow Digital',
+  legalName: 'Greow AB',
+  orgNumber: '559278-8318',
+  email: 'erik@greow.digital',
   streetAddress: 'Riddersviksvägen 161',
   postalCode: '165 72',
   locality: 'Hässelby',

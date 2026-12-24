@@ -9,19 +9,22 @@ import {
   withdrawAnalytics,
   type Consent,
 } from '@/lib/analytics'
+import { plannedPages } from '@/lib/routes'
 
 const copy = {
   en: {
     label: 'Cookie choices',
     title: 'Okay with cookies?',
-    body: 'I’m curious about what gets read here, and I use cookies to find out. You can change your mind in the footer.',
+    body: 'I’m always trying to learn and get better. For that I need cookies, so I can measure what works.',
+    more: 'Read more',
     accept: 'Sure',
     decline: 'No thanks',
   },
   sv: {
     label: 'Cookieval',
     title: 'Okej med cookies?',
-    body: 'Jag är nyfiken på vad som blir läst här och använder cookies för att se det. Du kan ändra dig i sidfoten.',
+    body: 'Jag försöker alltid lära mig och bli bättre. För det behövs cookies, så att jag kan mäta vad som funkar.',
+    more: 'Läs mer',
     accept: 'Visst',
     decline: 'Nej tack',
   },
@@ -53,7 +56,9 @@ export default function CookieConsent({ lang }: { lang: 'en' | 'sv' }) {
   return (
     <section className="cookie-consent" aria-label={t.label}>
       <p className="cookie-consent-title">{t.title}</p>
-      <p className="cookie-consent-body">{t.body}</p>
+      <p className="cookie-consent-body">
+        {t.body} <a href={plannedPages.privacy.url[lang]}>{t.more}</a>
+      </p>
       <div className="cookie-consent-actions">
         <button type="button" onClick={() => choose('denied')}>{t.decline}</button>
         <button type="button" onClick={() => choose('granted')}>{t.accept}</button>

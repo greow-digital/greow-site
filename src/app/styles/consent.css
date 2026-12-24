@@ -35,3 +35,7 @@
   .cookie-consent { right: 12px; bottom: 12px; padding: 18px; }
 }
 @media print { .cookie-consent { display: none; } }
+.cookie-consent-body a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal { display: inline-flex; gap: 20px; }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal a:hover { color: var(--turquoise); }

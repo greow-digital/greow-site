@@ -38,6 +38,7 @@ Run all three before merging to `main`. Details: `docs/technical-seo.md`.
 | Site-wide schema.org graph | `src/lib/schema.ts` |
 | EN ↔ SV page pairs (sitemap + language switcher) | `src/lib/alternates.ts` |
 | Pages not yet published | `src/lib/routes.ts` |
+| Privacy policy (EN/SV) | `src/lib/privacy.ts` |
 | Google Tag Manager + cookie consent | `src/lib/analytics.ts`, `src/components/CookieConsent.tsx` (rendered in all four root layouts) |
 | Styles: entry point | `src/app/globals.css` (imports the files below, in order) |
 | Design tokens, light/dark themes, nav, buttons, footer | `src/app/styles/base.css` |

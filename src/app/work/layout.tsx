@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import CookieConsent from '@/components/CookieConsent'
 import { fontVars } from '@/lib/fonts'
 import { siteGraph } from '@/lib/schema'
 import '../globals.css'
@@ -41,6 +42,7 @@ export default function WorkLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <CookieConsent lang="en" />
       </body>
     </html>
   )

@@ -4,6 +4,7 @@ import { workBase } from '@/lib/work'
 import { servicesFor } from '@/lib/services'
 import { business, mapsUrl } from '@/lib/business'
 import { plannedLink } from '@/lib/routes'
+import CookieSettingsButton from './CookieSettingsButton'
 import FooterMap from './FooterMap'
 import { LogoMark } from './Illustrations'
 
@@ -69,6 +70,7 @@ export default function Footer({ t, lang }: FooterProps) {
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {business.legalName}</span>
+        <CookieSettingsButton />
         <span className="live"><i aria-hidden="true" /> {t.hero.badge}</span>
       </div>
       <span className="footer-wordmark" aria-hidden="true">Greow</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import CookieConsent from '@/components/CookieConsent'
 import { fontVars } from '@/lib/fonts'
 import { translations } from '@/lib/translations'
 import { siteGraph } from '@/lib/schema'
@@ -69,6 +70,7 @@ export default function SvLayout({ children }: { children: React.ReactNode }) {
       <body>
         <a href="#main" className="skip-link">Hoppa till innehållet</a>
         {children}
+        <CookieConsent lang="sv" />
       </body>
     </html>
   )

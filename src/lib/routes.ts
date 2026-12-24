@@ -9,7 +9,7 @@
 
 import type { Lang } from './work'
 
-export type PlannedPageKey = 'founder'
+export type PlannedPageKey = 'founder' | 'privacy'
 
 interface PlannedPage {
   published: boolean
@@ -22,6 +22,11 @@ export const plannedPages: Record<PlannedPageKey, PlannedPage> = {
     published: true,
     url: { en: '/erik-oliva-werner/', sv: '/sv/erik-oliva-werner/' },
     label: { en: 'More about Erik Oliva Werner', sv: 'Mer om Erik Oliva Werner' },
+  },
+  privacy: {
+    published: true,
+    url: { en: '/privacy/', sv: '/sv/integritetspolicy/' },
+    label: { en: 'Privacy', sv: 'Integritet' },
   },
 }
 

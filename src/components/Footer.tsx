@@ -3,7 +3,8 @@ import type { Translations } from '@/lib/translations'
 import { workBase } from '@/lib/work'
 import { servicesFor } from '@/lib/services'
 import { business, mapsUrl } from '@/lib/business'
-import { plannedLink } from '@/lib/routes'
+import { plannedLink, plannedPages } from '@/lib/routes'
+import CookieSettingsButton from './CookieSettingsButton'
 import FooterMap from './FooterMap'
 import { LogoMark } from './Illustrations'
 
@@ -68,7 +69,11 @@ export default function Footer({ t, lang }: FooterProps) {
         </nav>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {business.legalName}</span>
+        <span>© {new Date().getFullYear()} {business.legalName} · {lang === 'en' ? 'Reg. no.' : 'Org.nr'} {business.orgNumber}</span>
+        <span className="footer-legal">
+          <Link href={plannedPages.privacy.url[lang]}>{plannedPages.privacy.label[lang]}</Link>
+          <CookieSettingsButton />
+        </span>
         <span className="live"><i aria-hidden="true" /> {t.hero.badge}</span>
       </div>
       <span className="footer-wordmark" aria-hidden="true">Greow</span>

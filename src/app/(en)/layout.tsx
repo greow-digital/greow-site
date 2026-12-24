@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import CookieConsent from '@/components/CookieConsent'
 import { fontVars } from '@/lib/fonts'
 import { translations } from '@/lib/translations'
 import { siteGraph } from '@/lib/schema'
@@ -69,6 +70,7 @@ export default function EnLayout({ children }: { children: React.ReactNode }) {
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <CookieConsent lang="en" />
       </body>
     </html>
   )

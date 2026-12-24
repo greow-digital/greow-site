@@ -4,7 +4,7 @@
 
 import type { Lang } from './work'
 import { translations } from './translations'
-import { postalAddressSchema, mapsUrl, profiles } from './business'
+import { business, postalAddressSchema, mapsUrl, profiles } from './business'
 import { founderByLang, founderMetaByLang } from './founder'
 
 const SITE_URL = 'https://greow.digital'
@@ -45,6 +45,7 @@ export function siteGraph(lang: Lang) {
     '@id': `${SITE_URL}/#organization`,
     name: 'Greow',
     alternateName: 'Greow Digital',
+    legalName: business.legalName,
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',

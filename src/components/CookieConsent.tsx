@@ -13,17 +13,17 @@ import {
 const copy = {
   en: {
     label: 'Cookie choices',
-    title: 'Can I count your visit?',
-    body: 'I use Google Analytics to see which pages get read. It sets cookies that last up to two years, and only if you accept. You can change your mind under Cookies in the footer.',
-    accept: 'Accept',
-    decline: 'Decline',
+    title: 'Okay with cookies?',
+    body: 'I’m curious about what gets read here, and I use cookies to find out. You can change your mind in the footer.',
+    accept: 'Sure',
+    decline: 'No thanks',
   },
   sv: {
     label: 'Cookieval',
-    title: 'Får jag räkna ditt besök?',
-    body: 'Jag använder Google Analytics för att se vilka sidor som blir lästa. Det sätter cookies som sparas i upp till två år, och bara om du godkänner. Du kan ändra dig under Cookies i sidfoten.',
-    accept: 'Godkänn',
-    decline: 'Avböj',
+    title: 'Okej med cookies?',
+    body: 'Jag är nyfiken på vad som blir läst här och använder cookies för att se det. Du kan ändra dig i sidfoten.',
+    accept: 'Visst',
+    decline: 'Nej tack',
   },
 }
 
